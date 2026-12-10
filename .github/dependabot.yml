@@ -18,6 +18,13 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    # Group minor+patch bumps into one PR so the queue does not flood with
+    # single-bump PRs; major bumps stay individual.
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
     labels:
       - dependencies
       - github-actions
@@ -36,6 +43,13 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    # Group minor+patch bumps into one PR (semver-safe, matches the
+    # auto-merge policy below); major bumps stay individual.
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
     labels:
       - dependencies
       - cargo
@@ -57,6 +71,11 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
     labels:
       - dependencies
       - cargo
