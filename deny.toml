@@ -21,15 +21,15 @@ ignore = []
 # introduces a new license will fail the gate with a clear `license not allowed`
 # error — that is intentional, so each new license is a deliberate decision.
 # Re-allow as needed when a dep bump introduces a new license. BSD-3-Clause
-# and the conjunction form arrived with zstd 0.13.6 / zstd-safe 7.4.2 /
-# zstd-sys 2.2.0 (the C library's license surface).
+# arrived with zstd 0.13.6 / zstd-safe 7.4.2 / zstd-sys 2.2.0 (the C library's
+# license surface; zstd-sys's `BSD-3-Clause AND BSD-2-Clause` conjunction
+# passes because both terms are allowed individually).
 allow = [
   "Apache-2.0",
   "Apache-2.0 WITH LLVM-exception",
   "MIT",
   "BSD-2-Clause",
   "BSD-3-Clause",
-  "BSD-3-Clause AND BSD-2-Clause",
   "Unicode-3.0",
 ]
 # Deny everything not listed above.
@@ -53,19 +53,13 @@ wildcards = "warn"
 # Each pair collapses when the holding dep updates its requirement; revisit
 # after major dep bumps.
 skip = [
-  # rand 0.10 = this crate's `encryption` feature; rand 0.9 = proptest 1.11's
-  # requirement. serde_derive/thiserror-impl still use syn 2 while
-  # zerocopy-derive (via ppv-lite86) uses syn 3.
-  { crate = "rand" },
-  { crate = "rand_core" },
+  # serde_derive/thiserror-impl still use syn 2 while zerocopy-derive (via
+  # ppv-lite86) uses syn 3.
   { crate = "syn" },
-  # windows-sys/windows-link generations: fs4/rustix/tempfile vs generator
-  # (loom dev-dep) pin different 0.x generations; getrandom/r-efi likewise
-  # split across rand_core generations.
+  # fs4/rustix/tempfile and generator (loom dev-dep) pin different 0.x
+  # generations of the Windows binding crates.
   { crate = "windows-sys" },
   { crate = "windows-link" },
-  { crate = "getrandom" },
-  { crate = "r-efi" },
 ]
 
 [sources]
