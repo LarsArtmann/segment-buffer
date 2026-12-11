@@ -27,24 +27,8 @@ fn bench_iter_from(c: &mut Criterion) {
     for &n in &[1_000usize, 10_000] {
         // Setup: N unflushed items in memory, shared read-only across all
         // three benches. The buffer state is constant (read-only operations).
-        let (buf, _tmp) = support::open_buffer(usize::MAX);
-        for i in 0..n as u64 {
-            buf.append(support::item(i)).unwrap();
-        }
-
-        group.bench_function(format!("read_from/{n}"), |b| {
-            b.iter(|| {
-                let items = buf.read_from(0, n).unwrap();
-                black_box(items.len());
-            });
-        });
-
-        group.bench_function(format!("for_each_from/{n}"), |b| {
-            b.iter(|| {
-                let count = buf.for_each_from(0, n, |_, _| {}).unwrap();
-                black_box(count);
-            });
-        });
+        let (buf, _tmp) = support::open_populated(n);
+        support::bench_read_variants(&mut group, n, &buf);
 
         group.bench_function(format!("iter_from/{n}"), |b| {
             b.iter(|| {
