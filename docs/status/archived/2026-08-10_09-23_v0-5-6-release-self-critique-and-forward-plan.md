@@ -55,7 +55,7 @@
 17. ~~**`fuzz_for_each_from` was never run under nightly**~~ done — the nightly fuzz workflow (fuzz.yml) runs it under nightly in CI
 18. ~~**`fuzz_for_each_from` is not in the CI fuzz matrix**~~ done — `fuzz_for_each_from` is in the fuzz.yml target matrix
 19. ~~**TODO_LIST.md version reference is stale**~~ done — fixed in subsequent sessions
-20. ~~**The `flake.lock` "Update flake.lock" scheduled workflow is broken**~~ open — tracked in TODO_LIST.md (the repo's Actions PR-creation permission; fix dispatched 2026-12-11)
+20. ~~**The `flake.lock` "Update flake.lock" scheduled workflow is broken**~~ done — root cause was the repo's Actions permission `can_approve_pull_request_reviews=false` (PR creation rejected); enabled 2026-12-11 and a dispatched run completed green
 
 ---
 
