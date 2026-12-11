@@ -103,7 +103,7 @@ variant (`BatchOrIntervalMin`), bumping the version to `0.6.0`, and refreshing
 10. **Add `BatchOrIntervalMin` to the `examples/background_flush.rs` or a new example** showing the anti-tiny-segment pattern.
 11. **Audit all time-based tests for CI flakiness** — consider increasing margins or using a mock clock (if one exists, or add one).
 12. **Run `scripts/verify-gate.sh`** if it exists and includes lychee/html-root-url checks.
-13. **Run `scripts/check-msrv.sh`** to confirm the version bump didn't break MSRV consistency. — done — the `msrv-consistency` CI job runs it on every push
+13. ~~**Run `scripts/check-msrv.sh`** to confirm the version bump didn't break MSRV consistency.~~ — done — the `msrv-consistency` CI job runs it on every push
 14. **Check `docs/RELEASE.md`** semver table — does it need updating for the 0.6.0 decision?
 
 ### Nice-to-have (polish)

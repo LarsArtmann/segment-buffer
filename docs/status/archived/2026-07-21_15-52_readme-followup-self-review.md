@@ -288,8 +288,8 @@ read` because another session committed `b50f513` (which included my
 ### Tier 1 — immediate README follow-ups
 
 5. Resolve the 2 redirect URLs lychee flagged in README.
-6. Audit `deny.toml` license allowlist; trim the 6 unmatched entries. — done — re-audited 2026-12-11: every allow entry is matched (BSD-3-Clause added for the zstd family); cargo-deny reports zero license findings
-7. Investigate `syn` 2.x + 3.x duplicate; can one be removed? — **Won't implement — two semver generations are structurally required by different deps; recorded as an explicit deny.toml `[bans] skip`.**
+6. ~~Audit `deny.toml` license allowlist; trim the 6 unmatched entries.~~ — done — re-audited 2026-12-11: every allow entry is matched (BSD-3-Clause added for the zstd family); cargo-deny reports zero license findings
+7. ~~Investigate `syn` 2.x + 3.x duplicate; can one be removed?~~ — **Won't implement — two semver generations are structurally required by different deps; recorded as an explicit deny.toml `[bans] skip`.**
 8. Extract `cipher.rs` nonce-prepend helper (the one actionable jscpd
    duplicate).
 9. Verify each example cross-link still points at an example that does
@@ -312,7 +312,7 @@ read` because another session committed `b50f513` (which included my
 ### Tier 3 — verification infrastructure
 
 18. Wire jscpd into `scripts/verify-gate.sh` with `--threshold 5`.
-19. Persist jscpd reports to `docs/perf/jscpd/` with date-stamped filenames. — **Won't implement — the gate is pass/fail and enforced in CI; persisted reports were never scheduled.**
+19. ~~Persist jscpd reports to `docs/perf/jscpd/` with date-stamped filenames.~~ — **Won't implement — the gate is pass/fail and enforced in CI; persisted reports were never scheduled.**
 20. Add a render-check step to verify-gate (render README via `pandoc` or
     similar; sanity-check ToC).
 21. Run `cargo supply-chain publishers` and

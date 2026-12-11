@@ -117,7 +117,7 @@ Sorted by impact × value ÷ effort. Bold = highest leverage. ⚠ = decision, no
 6. **Decide on a `[0.5.2]` patch or `[Unreleased]` entry.** The README Status (v0.5.1 mention) and CIPHERS.md install-snippet version pins are user-facing and currently only live on master, not on any published version. (See §g Q1.)
 7. **If shipping v0.5.2: bump `html_root_url`** in `src/lib.rs` from `0.5.1` to `0.5.2`. (Recurring rot vector flagged in 08-42 §e.3 and 09-19 §b.)
 8. _*Read the tails of the 8 truncated 2026-07-2* files_* (§d.3). Confirm no known-issue in those tails was missed.
-9. **Add lychee to `scripts/verify-gate.sh`.** The recurring TODO across 4 prior reports. Land it so the next docs-health pass doesn't repeat §d.1. — done — the verify-gate `lychee` gate runs the same link check
+9. ~~**Add lychee to `scripts/verify-gate.sh`.** The recurring TODO across 4 prior reports. Land it so the next docs-health pass doesn't repeat §d.1.~~ — done — the verify-gate `lychee` gate runs the same link check
 10. **Convert the CIPHERS.md bring-your-own snippet to a cfg-gated doctest** (or add `cargo test --doc` coverage for it). Prevents future API drift silently shipping in docs.
 
 ### Wider doc-quality follow-ups (noticed, not urgent)

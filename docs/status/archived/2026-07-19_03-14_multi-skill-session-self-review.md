@@ -139,7 +139,7 @@ Real correctness bug fixed, module split landed, missing docs created, reproduci
 38. **`FlushPolicy` enum** (Batch / Interval / Manual) to replace the two `SegmentConfig` fields.
 39. **`Duration` instead of `flush_interval_secs: u64`** in `SegmentConfig`.
 40. **`cargo-deny` config** for license/security advisories.
-41. **Renovate/dependabot config** for dependency updates. — done — `.github/dependabot.yml` is live with the three ecosystem entries
+41. ~~**Renovate/dependabot config** for dependency updates.~~ — done — `.github/dependabot.yml` is live with the three ecosystem entries
 42. **`cargo-release` config** for consistent releases.
 43. **Tighten `T: 'static`** — investigate whether it can be relaxed (needed for the mutex, but worth confirming).
 44. **Add `len()` and `is_empty()` standard methods** (total backlog size in one call).
