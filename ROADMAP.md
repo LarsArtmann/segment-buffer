@@ -90,6 +90,9 @@ for the full layout, migration path, and trigger conditions.
   vulnerable or license-incompatible dependency before it merges.
 - **`cargo-bisect-rustc` integration.** Scripted compiler bisection for
   nightly-toolchain regressions like the 2026-08 fuzz E0606 break.
+- **cue-vet as a CI step.** The fleet `#CIWorkflow` cue policy (runner
+  allowlist, SHA-pinned `uses`, read-only permissions) currently runs only
+  via local buildflow; a CI job would enforce it on every push.
 
 ### API surface ideas (raw)
 
@@ -98,6 +101,15 @@ for the full layout, migration path, and trigger conditions.
 - **`serde` derive on `FlushPolicy` + `DurabilityPolicy`.** Config-file
   serialization for callers that persist their buffer config; a semver
   surface decision, so it waits for a concrete consumer.
+
+## Open questions
+
+- **macOS CI coverage after the fleet runner policy.** The fleet
+  `#CIWorkflow` cue policy allows only ubuntu runners, so this crate lost
+  its macos-latest matrix leg (removed 2026-12-11). The crate still supports
+  macOS (`fs4` flock semantics, zstd via brew). Decide: accept ubuntu-only
+  CI, add a documented local nix check as the stand-in, request a
+  self-hosted lane, or ask the cue-policy repo for an exception.
 
 ---
 
