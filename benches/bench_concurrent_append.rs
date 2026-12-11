@@ -48,6 +48,44 @@ fn make_items(offset: u64, count: usize) -> Vec<Item> {
         .collect()
 }
 
+/// Fresh manual-flush buffer, the shared setup for every bench variant.
+fn setup_buffer() -> (Arc<SegmentBuffer<Item>>, tempfile::TempDir) {
+    let tmp = tempfile::tempdir().unwrap();
+    let cfg = SegmentConfig::builder()
+        .flush_policy(FlushPolicy::Manual)
+        .max_size_bytes(u64::MAX)
+        .compression_level(3)
+        .build();
+    let buf = Arc::new(SegmentBuffer::<Item>::open(tmp.path(), cfg).unwrap());
+    (buf, tmp)
+}
+
+/// Spawn `n_threads` writers released through a shared barrier, join them,
+/// flush once, and return the buffer's final sequence.
+fn run_writers<B>(buf: &Arc<SegmentBuffer<Item>>, n_threads: usize, body: B) -> u64
+where
+    B: Fn(&Arc<SegmentBuffer<Item>>, u64) + Send + Sync + 'static,
+{
+    let barrier = Arc::new(std::sync::Barrier::new(n_threads + 1));
+    let mut handles = Vec::with_capacity(n_threads);
+    for t in 0..n_threads {
+        let buf = buf.clone();
+        let barrier = barrier.clone();
+        let offset = (t * ITEMS_PER_THREAD) as u64;
+        let body = &body;
+        handles.push(thread::spawn(move || {
+            barrier.wait();
+            body(&buf, offset);
+        }));
+    }
+    barrier.wait(); // release all threads simultaneously
+    for h in handles {
+        h.join().unwrap();
+    }
+    buf.flush().unwrap();
+    buf.latest_sequence()
+}
+
 fn bench_concurrent_append(c: &mut Criterion) {
     let mut group = c.benchmark_group("concurrent_append");
     let total_items = (ITEMS_PER_THREAD * 4) as u64; // 4 threads max
@@ -60,40 +98,17 @@ fn bench_concurrent_append(c: &mut Criterion) {
         // --- append (one lock per item) ---
         group.bench_function(format!("append_{n_threads}_threads"), |b| {
             b.iter_with_setup(
-                || {
-                    let tmp = tempfile::tempdir().unwrap();
-                    let cfg = SegmentConfig::builder()
-                        .flush_policy(FlushPolicy::Manual)
-                        .max_size_bytes(u64::MAX)
-                        .compression_level(3)
-                        .build();
-                    let buf = Arc::new(SegmentBuffer::<Item>::open(tmp.path(), cfg).unwrap());
-                    (buf, tmp)
-                },
+                || setup_buffer(),
                 |(buf, _tmp)| {
-                    let barrier = Arc::new(std::sync::Barrier::new(n_threads + 1));
-                    let mut handles = Vec::with_capacity(n_threads);
-                    for t in 0..n_threads {
-                        let buf = buf.clone();
-                        let barrier = barrier.clone();
-                        let offset = (t * ITEMS_PER_THREAD) as u64;
-                        handles.push(thread::spawn(move || {
-                            barrier.wait();
-                            for i in 0..ITEMS_PER_THREAD as u64 {
-                                buf.append(Item {
-                                    id: offset + i,
-                                    payload: format!("payload-{}", offset + i),
-                                })
-                                .unwrap();
-                            }
-                        }));
-                    }
-                    barrier.wait(); // release all threads simultaneously
-                    for h in handles {
-                        h.join().unwrap();
-                    }
-                    buf.flush().unwrap();
-                    black_box(buf.latest_sequence());
+                    black_box(run_writers(buf, n_threads, |buf, offset| {
+                        for i in 0..ITEMS_PER_THREAD as u64 {
+                            buf.append(Item {
+                                id: offset + i,
+                                payload: format!("payload-{}", offset + i),
+                            })
+                            .unwrap();
+                        }
+                    }));
                 },
             );
         });
@@ -101,35 +116,11 @@ fn bench_concurrent_append(c: &mut Criterion) {
         // --- append_all (one lock per batch) ---
         group.bench_function(format!("append_all_{n_threads}_threads"), |b| {
             b.iter_with_setup(
-                || {
-                    let tmp = tempfile::tempdir().unwrap();
-                    let cfg = SegmentConfig::builder()
-                        .flush_policy(FlushPolicy::Manual)
-                        .max_size_bytes(u64::MAX)
-                        .compression_level(3)
-                        .build();
-                    let buf = Arc::new(SegmentBuffer::<Item>::open(tmp.path(), cfg).unwrap());
-                    (buf, tmp)
-                },
+                || setup_buffer(),
                 |(buf, _tmp)| {
-                    let barrier = Arc::new(std::sync::Barrier::new(n_threads + 1));
-                    let mut handles = Vec::with_capacity(n_threads);
-                    for t in 0..n_threads {
-                        let buf = buf.clone();
-                        let barrier = barrier.clone();
-                        let offset = (t * ITEMS_PER_THREAD) as u64;
-                        let items = make_items(offset, ITEMS_PER_THREAD);
-                        handles.push(thread::spawn(move || {
-                            barrier.wait();
-                            buf.append_all(items).unwrap();
-                        }));
-                    }
-                    barrier.wait();
-                    for h in handles {
-                        h.join().unwrap();
-                    }
-                    buf.flush().unwrap();
-                    black_box(buf.latest_sequence());
+                    black_box(run_writers(buf, n_threads, |buf, offset| {
+                        buf.append_all(make_items(offset, ITEMS_PER_THREAD)).unwrap();
+                    }));
                 },
             );
         });
