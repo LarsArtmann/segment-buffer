@@ -17,14 +17,20 @@ env:
   # shrinking-boundary bug.
   PROPTEST_CASES: 256
 
+# CI never publishes: contents stays read (fleet cue policy #CIWorkflow).
+permissions:
+  contents: read
+
 jobs:
   test:
     name: Test + Clippy + Fmt
-    runs-on: ${{ matrix.os }}
+    # Fleet policy (#CIWorkflow) allows only the hosted ubuntu runner lanes,
+    # so the runs-on is a literal and the old macOS matrix leg (removed
+    # 2026-12-11) is gone. ubuntu runners ship zstd preinstalled.
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
         rust: [stable, "1.86"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -34,9 +40,6 @@ jobs:
           toolchain: ${{ matrix.rust }}
           components: clippy, rustfmt
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - name: Install zstd (macos)
-        if: matrix.os == 'macos-latest'
-        run: brew install zstd
       - name: Format check
         run: cargo fmt --all -- --check
       - name: Clippy (default)
@@ -186,7 +189,10 @@ jobs:
       # errors, `needs:` cycles, deprecated action versions, and runner/os
       # typos that YAML accepts silently. Mirrors the scripts/verify-gate.sh
       # actionlint step so drift is caught locally, not just in CI.
+      # Fleet policy (#CIWorkflow) requires every `uses:` to be SHA-pinned,
+      # which rules out the unpinned `docker://rhysd/actionlint:latest` image
+      # this job ran before 2026-12-11; the SHA-pinned nix installer + the
+      # same nixpkgs actionlint verify-gate.sh uses replaces it.
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
       - name: Run actionlint
-        uses: docker://rhysd/actionlint:latest
-        with:
-          args: -color
+        run: nix run nixpkgs#actionlint -- .github/workflows/*.yml
