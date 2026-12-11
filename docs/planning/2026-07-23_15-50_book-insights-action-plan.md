@@ -276,8 +276,8 @@ The plan is fully executed when:
 - [x] `DOMAIN_LANGUAGE.md` has a "Schema Evolution" section distinguishing envelope versioning from CBOR payload versioning
 - [x] `lib.rs` crate-level rustdoc has a "Delivery Guarantees" summary linking to DOMAIN_LANGUAGE.md
 - [x] `lib.rs` crate-level rustdoc has a schema-evolution note linking to DOMAIN_LANGUAGE.md
-- [~] ~~`examples/cloud_sync.rs` header names the saga pattern~~ **Dropped** (see execution log)
-- [~] ~~`examples/cloud_sync_disk_full.rs` header names the saga pattern~~ **Dropped** (see execution log)
+- [~] ~~`examples/cloud_sync.rs` header names the saga pattern~~ **Won't implement — dropped during execution (see execution log).**
+- [~] ~~`examples/cloud_sync_disk_full.rs` header names the saga pattern~~ **Won't implement — dropped during execution (see execution log).**
 - [x] `docs/perf/2026-07-23_percentile-latency-baseline.md` documents where criterion's p99/p99.9 data lives and how to read it
 - [x] `TODO_LIST.md` has a health-check entry with the design pros/cons analysis
 - [x] `ROADMAP.md` references `docs/book-insights-mapping.md` under a "Reference analyses" section
