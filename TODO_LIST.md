@@ -27,6 +27,21 @@ Status legend: `[ ]` pending · `[~]` in progress.
   behavior change.
   Source: Pareto plan D9.
 
+- `[ ]` **HashMap-key tests for `FlushPolicy` + `DurabilityPolicy`.** The
+  `Hash + Eq` derives shipped in v0.6.0 but no test pins the contract; two
+  unit tests asserting both policy enums work as `HashMap` keys close it.
+  Source: debt-closeout report §f items 28-29.
+
+- `[ ]` **Pin the jscpd version in CI.** `ci.yml` installs `jscpd@3` (the
+  major floats); pin the exact version so a jscpd release cannot change
+  gate behavior mid-week.
+  Source: debt-closeout report §f item 12.
+
+- `[ ]` **Tighten the jscpd threshold to 1.5%.** The intentional clones are
+  now marked or extracted, so the 2% threshold has more headroom than the
+  ~1% baseline needs.
+  Source: debt-closeout report §f item 26.
+
 ---
 
 ## Benchmarks & performance
@@ -37,6 +52,11 @@ Status legend: `[ ]` pending · `[~]` in progress.
   Enables regression detection between releases without manual re-benching.
   Source: Pareto plan D5.
 
+- `[ ]` **`cargo bench --no-run` compile gate in CI.** A PR step that builds
+  all 16 bench targets without running them, so a bench that stops
+  compiling cannot rot for weeks unnoticed.
+  Source: debt-closeout report §f item 18.
+
 ---
 
 ## CI / process
@@ -45,6 +65,12 @@ Status legend: `[ ]` pending · `[~]` in progress.
   on code duplication above 2% (current baseline: ~1%). Configured via
   `.jscpd.json`, wired into both `ci.yml` and `scripts/verify-gate.sh`.
   Source: Pareto plan D6.
+
+- `[ ]` **Prepare the next release (v0.6.1).** Run the AGENTS.md release
+  runbook: CI green on the target branch, verify-gate 19/19, version bump
+  (`Cargo.toml` + `html_root_url`), CHANGELOG section, tag, crates.io
+  publish, GitHub release.
+  Source: debt-closeout report §f item 36.
 
 ---
 
