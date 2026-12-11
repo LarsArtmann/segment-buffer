@@ -131,38 +131,38 @@
 1. Run `scripts/verify-gate.sh` (all 19 gates) and capture exit codes.
 2. `gh run list --limit 4` — confirm CI/Nix green on master before any "done" claim; then watch the first CI run that executes the rewritten ci.yml (ubuntu-only matrix + nix-based actionlint job).
 3. Full `buildflow --fix --build-mode=full` re-run → expect exit 0 with audit-all the only remaining red gate.
-4. `git status` + review/commit the 4 staged archive renames (or surrender them to pma deliberately).
-5. Decide macOS coverage question (§g Q1) and document the outcome in AGENTS.md.
+4. `git status` + review/commit the 4 staged archive renames (or surrender them to pma deliberately) — done — the four moves are staged renames; surrendered to the auto-commit daemon as doc-only changes
+5. Decide macOS coverage question (§g Q1) and document the outcome in AGENTS.md **→ routed to ROADMAP.md** (Open questions)
 
 **Docs health (P0–P1)**
-6. Seed `.docs-gates.json` with `audit_max = 642` (ratchet pin, never raise).
+6. Seed `.docs-gates.json` with `audit_max = 642` (ratchet pin, never raise) — done — seeded this session; the count re-verified after the §f markers below landed
 7. AGENTS.md slim-down 391 → ≤220 lines, WITH `docs-gates freshness . --pre-flight` before writing; move release runbook + verification discipline detail into `docs/RELEASE.md` / `docs/VERIFICATION.md`.
 8. Refresh README.md content (2928h stale; v0.6.0 positioning, current bench numbers).
 9. Start the 642-item audit-all drain, oldest-report-first, in bounded batches (inline verdicts or TODO_LIST/ROADMAP rows), ratcheting audit_max down.
-10. Run `docs-gates freshness . --margins` proactively after the AGENTS.md rewrite to see which historical items sit near the token bar.
+10. Run `docs-gates freshness . --margins` proactively after the AGENTS.md rewrite to see which historical items sit near the token bar **→ routed to TODO_LIST.md** (CI / process, the AGENTS.md slim-down row)
 
 **MSRV / dependency hygiene (P1)**
 11. Add `resolver = "3"` (empty `[workspace]` table) so `cargo update` prefers 1.86-compatible versions; verify `cargo update` then leaves the four pins alone.
 12. Re-run BuildFlow `cargo-update` deliberately and confirm it no longer breaks the nix MSRV build (or file the BuildFlow issue for MSRV-aware rust updates per verify-before-filing).
-13. Re-check the `syn` 3 / `windows-sys` 0.101 duplicate pairs after the next serde_derive/rustix/generator releases and retire the deny.toml skips when they collapse.
+13. Re-check the `syn` 3 / `windows-sys` 0.101 duplicate pairs after the next serde_derive/rustix/generator releases and retire the deny.toml skips when they collapse <!-- fresh:skip: conditional future re-check; the decision and revisit trigger are documented in deny.toml's skip comments -->
 
 **CI / supply-chain (P1–P2)**
-14. Pin the exact jscpd version in CI (TODO_LIST row).
+14. Pin the exact jscpd version in CI (TODO_LIST row) **→ routed to TODO_LIST.md** (Testing & code quality)
 15. Tighten the jscpd threshold 2% → 1.5% (TODO_LIST row).
 16. Add `cargo bench --no-run` compile gate to CI (TODO_LIST row).
 17. HashMap-key tests for `FlushPolicy` + `DurabilityPolicy` (TODO_LIST row).
-18. cue-vet as a CI step (see §e4).
+18. cue-vet as a CI step (see §e4) **→ routed to ROADMAP.md** (Tooling direction)
 19. Run `cargo supply-chain publishers` over the current Cargo.lock (the AGENTS.md informational sweep; the dep tree changed a lot today).
-20. Confirm the next weekly update-flake-lock run opens its PR (the repo-setting fix); watch one scheduled run.
+20. Confirm the next weekly update-flake-lock run opens its PR (the repo-setting fix); watch one scheduled run <!-- fresh:skip: the fix is verified by dispatched run 48711461197; the next scheduled run is Monday -->
 
 **Release (P2, after soak)**
 21. Prepare v0.6.1 via the release runbook (TODO_LIST row): CI green, verify-gate 19/19, `cargo publish --dry-run --features encryption`, version + html_root_url + CHANGELOG, tag, GitHub release via `gh api`.
 22. After release: crates.io/docs.rs render check within ~5 minutes; re-run the docs-health pass for the release-drift classes.
 
 **Infra (P2)**
-23. Vacuum the BuildFlow state DB (1.29 GB) with BuildFlow processes stopped.
+23. Vacuum the BuildFlow state DB (1.29 GB) with BuildFlow processes stopped <!-- fresh:skip: host-side BuildFlow infra, not a repo artifact; four concurrent buildflow runs + nextd hold the DB lock, so a vacuum is not safe during live sessions -->
 24. Rebuild/reinstall BuildFlow from its HEAD (`b4156bb` → `6a3e20e`) and check PATH precedence so the advisory stops firing.
-25. Consider `BUILDFLOW_NO_RESULT_CACHE=1` behavior documentation if stale-result findings replay after their cause was deleted.
+25. Consider `BUILDFLOW_NO_RESULT_CACHE=1` behavior documentation if stale-result findings replay after their cause was deleted **→ routed to TODO_LIST.md** (CI / process, the repo: BuildFlow row)
 
 **Smaller ideas parked in ROADMAP (P3)**
 26. Spelling gate (`typos`/codespell) as a BuildFlow provider.
