@@ -3,6 +3,7 @@
 //!
 //! Run with: `cargo run --example mpmc`
 
+// jscpd:ignore-start
 // Example/demo code: unwrap/expect, `as` conversions, and counter
 // arithmetic are idiomatic in examples for clarity.
 #![allow(
@@ -23,6 +24,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
 use std::thread;
 use tempfile::tempdir;
+// jscpd:ignore-end
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 struct Job {

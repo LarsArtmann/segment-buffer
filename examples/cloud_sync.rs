@@ -10,6 +10,7 @@
 //!
 //! Run with: `cargo run --example cloud_sync`
 
+// jscpd:ignore-start
 // Example/demo code: unwrap/expect, `as` conversions, and counter
 // arithmetic are idiomatic in examples for clarity.
 #![allow(
@@ -28,6 +29,7 @@ use segment_buffer::{DurabilityPolicy, FlushPolicy, SegmentBuffer, SegmentConfig
 use serde::{Deserialize, Serialize};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Mutex;
+// jscpd:ignore-end
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 struct Event {

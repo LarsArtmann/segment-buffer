@@ -13,6 +13,7 @@
 //! propagation to the crate. You own the thread, the schedule, and the
 //! error handling.
 
+// jscpd:ignore-start
 // Example/demo code: unwrap/expect, `as` conversions, and counter
 // arithmetic are idiomatic in examples for clarity.
 #![allow(
@@ -33,6 +34,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::thread;
 use std::time::Duration;
+// jscpd:ignore-end
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
 struct Event {
