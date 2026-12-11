@@ -253,7 +253,7 @@ The deterministic tests do not have this problem. The concurrent ones are
     direction per AGENTS.md.
 21. **Envelope v2 design doc** — cipher-type marker in the envelope (needed
     before a third cipher can be added safely).
-22. ~~**Flip default `DurabilityPolicy` from `Segment` to `Throughput`** with deprecation note (post-v0.5.0 plan).~~ open — tracked in TODO_LIST.md (highest priority durability item)
+22. ~~**Flip default `DurabilityPolicy` from `Segment` to `Throughput`** with deprecation note (post-v0.5.0 plan).~~ done — shipped in v0.6.0 (the default is now `Throughput`; see AGENTS.md durability model)
 23. ~~**Adopt `as_conversions` / `arithmetic_side_effects` pedantic lints** — the ~475-error migration (aspirational per AGENTS.md).~~ done — full strict lint stack shipped
 24. **`cargo-nextest` in CI** — suite is ~4s so low priority, but cleaner
     output.

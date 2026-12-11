@@ -103,8 +103,8 @@ The following items from the same TODO batch (f.4, f.8) were **not** part of my
 session scope — they were completed by a concurrent agent (commit `50782dd`).
 Listed here for completeness:
 
-- ~~f.4 — `examples/segment_tuning.rs` (done by concurrent agent)~~ shipped at `50782dd`
-- ~~f.8 — loom absence documentation (done by concurrent agent)~~ shipped at `50782dd`
+- ~~f.4 — `examples/segment_tuning.rs` (done by concurrent agent)~~ done at `50782dd`
+- ~~f.8 — loom absence documentation (done by concurrent agent)~~ done at `50782dd`
 
 ---
 
