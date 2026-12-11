@@ -72,7 +72,7 @@ helpers it introduced (`pending_count`, `latest_sequence`, `pending_start`,
 
 ### ~~`CHANGELOG-snippet.md` committed — should be cleaned up~~ — done (removed at `3800f4d`)
 
-~~It should either be `.gitignore`d or deleted.~~ Removed at commit
+~~It should either be added to `.gitignore` or deleted.~~ Removed at commit
 `3800f4d` ("chore: remove stale release snippet after consolidating notes
 into CHANGELOG").
 
@@ -216,6 +216,6 @@ I declared the release "done" (via the todo list update and moving to monitoring
 
 1. **Should the unpushed refactor commit `85f7f65` be pushed to origin/master, or should it be reviewed more carefully first?** The auto-commit daemon produced it; it touches `BufferInner` shared logic (`pending_count`, `latest_sequence`, `pending_start`, `compute_store_pressure`). I haven't run tests on it. It's your call whether to ship it or hold it for a v0.5.6 patch.
 
-2. **Should `CHANGELOG-snippet.md` be deleted or `.gitignore`d?** The daemon committed it. I can `git rm` it and add it to `.gitignore`, or keep it as a historical artifact. What's your preference?
+2. **Should `CHANGELOG-snippet.md` be deleted or added to `.gitignore`?** The daemon committed it. I can `git rm` it and add it to `.gitignore`, or keep it as a historical artifact. What's your preference?
 
 3. **Is the failed first-publish CI run (`30867313827`, permanently `failure` in the history) acceptable, or do you want me to investigate whether GitHub Actions can suppress/annotate it?** Some teams care about a clean Actions tab; others don't.

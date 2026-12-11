@@ -202,7 +202,7 @@ The perf doc quotes criterion saying "Performance has improved" on the pre-fix r
 23. **Measure the CCtx-pooling win at compression level 19 and 22** — does the win hold when compression itself dominates?
 24. **Investigate `Compressor::set_parameter`** for fine-tuning (e.g. window log, target length).
 25. **Investigate whether zstd 0.14/0.15 has further pooling or API improvements** when released.
-26. **Consider a slab/pool of `Compressor`s** (one per thread) instead of one `Mutex<Compressor>`, if §4 shows parallel-flush contention.
+26. **Consider a slab/pool of `Compressor` instances** (one per thread) instead of one `Mutex<Compressor>`, if §4 shows parallel-flush contention.
 27. **Investigate `ZSTD_SYS_USE_PKG_CONFIG=1`** for the Nix build speed (existing TODO; zstd-sys is most of the 164s test-check build).
 
 #### Documentation

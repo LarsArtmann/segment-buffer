@@ -191,7 +191,7 @@ green claim.
 ### 4c. **I shipped a new GHA workflow without checking whether GHA is currently healthy.**
 
 I added `supply-chain-report.yml` while CI is red. A workflow that
-`continue-on-error: true`s every step is low-risk, but adding workflows to a
+setting `continue-on-error: true` on every step is low-risk, but adding workflows to a
 repo with a broken CI pipeline is a "rearranging deck chairs" smell. I should
 have fixed CI first.
 
