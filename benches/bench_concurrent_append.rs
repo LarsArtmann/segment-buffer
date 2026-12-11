@@ -98,32 +98,27 @@ fn bench_concurrent_append(c: &mut Criterion) {
 
         // --- append (one lock per item) ---
         group.bench_function(format!("append_{n_threads}_threads"), |b| {
-            b.iter_with_setup(
-                || setup_buffer(),
-                |(buf, _tmp)| {
-                    black_box(run_writers(&buf, n_threads, |buf, offset| {
-                        for i in 0..ITEMS_PER_THREAD as u64 {
-                            buf.append(Item {
-                                id: offset + i,
-                                payload: format!("payload-{}", offset + i),
-                            })
-                            .unwrap();
-                        }
-                    }));
-                },
-            );
+            b.iter_with_setup(setup_buffer, |(buf, _tmp)| {
+                black_box(run_writers(&buf, n_threads, |buf, offset| {
+                    for i in 0..ITEMS_PER_THREAD as u64 {
+                        buf.append(Item {
+                            id: offset + i,
+                            payload: format!("payload-{}", offset + i),
+                        })
+                        .unwrap();
+                    }
+                }));
+            });
         });
 
         // --- append_all (one lock per batch) ---
         group.bench_function(format!("append_all_{n_threads}_threads"), |b| {
-            b.iter_with_setup(
-                || setup_buffer(),
-                |(buf, _tmp)| {
-                    black_box(run_writers(&buf, n_threads, |buf, offset| {
-                        buf.append_all(make_items(offset, ITEMS_PER_THREAD)).unwrap();
-                    }));
-                },
-            );
+            b.iter_with_setup(setup_buffer, |(buf, _tmp)| {
+                black_box(run_writers(&buf, n_threads, |buf, offset| {
+                    buf.append_all(make_items(offset, ITEMS_PER_THREAD))
+                        .unwrap();
+                }));
+            });
         });
     }
     group.finish();
