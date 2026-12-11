@@ -30,6 +30,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **MSRV bumped from 1.86 to 1.87.** RUSTSEC-2026-0385 (non-constant-time
+  mask generation and `u128` comparisons in `ctutils`, reached through the
+  `encryption` feature's `aes-gcm` dependency) is only fixed in `ctutils`
+  >= 0.4.4, whose releases declare rustc 1.87. A timing side-channel in the
+  crypto path outweighs MSRV conservatism. `ctutils` is unpinned (0.4.9);
+  `aes`, `generator`, and `proptest` stay pinned (their newest releases
+  need rustc beyond 1.87). See `docs/MSRV.md`.
 - `scripts/verify-gate.sh` now includes a `jscpd` gate (19 gates total).
 - **CI runs on the fleet's ubuntu runner lanes.** The macOS matrix leg was
   removed and `runs-on` pinned to `ubuntu-latest` (fleet cue policy

@@ -4,7 +4,7 @@
 [![docs.rs](https://docs.rs/segment-buffer/badge.svg)](https://docs.rs/segment-buffer)
 [![CI](https://github.com/LarsArtmann/segment-buffer/actions/workflows/ci.yml/badge.svg)](https://github.com/LarsArtmann/segment-buffer/actions/workflows/ci.yml)
 [![supply chain](https://github.com/LarsArtmann/segment-buffer/actions/workflows/supply-chain-report.yml/badge.svg)](https://github.com/LarsArtmann/segment-buffer/actions/workflows/supply-chain-report.yml)
-[![msrv 1.86](https://img.shields.io/static/v1?label=msrv&message=1.86&color=blue)](https://github.com/LarsArtmann/segment-buffer/blob/master/docs/MSRV.md)
+[![msrv 1.87](https://img.shields.io/static/v1?label=msrv&message=1.87&color=blue)](https://github.com/LarsArtmann/segment-buffer/blob/master/docs/MSRV.md)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 High-throughput **local buffer for cloud sync**. Single-process by design, durability-configurable, optional performant encryption, at-least-once delivery.
@@ -35,7 +35,7 @@ cargo add segment-buffer
 cargo add segment-buffer --features encryption
 ```
 
-**MSRV:** 1.86. See [docs/MSRV.md](docs/MSRV.md).
+**MSRV:** 1.87 (bumped from 1.86 for the RUSTSEC-2026-0385 `ctutils` fix; see [docs/MSRV.md](docs/MSRV.md)).
 
 ### Cargo features
 

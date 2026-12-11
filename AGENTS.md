@@ -137,12 +137,12 @@ invariant and uses `try_from`/`saturating_*` instead of `as`/unchecked math.
 
 ## CI / MSRV / gates
 
-- Matrix: `ubuntu-latest` × `stable` + `1.86` (fleet cue policy `#CIWorkflow`
+- Matrix: `ubuntu-latest` × `stable` + `1.87` (fleet cue policy `#CIWorkflow`
   allows only ubuntu runner lanes — the macOS leg was removed 2026-12-11;
   see ROADMAP.md "Open questions"). `permissions: contents: read`.
-- **MSRV 1.86** (`rust-version` in Cargo.toml). `scripts/check-msrv.sh`
+- **MSRV 1.87** (`rust-version` in Cargo.toml; bumped from 1.86 on 2026-12-11 for the RUSTSEC-2026-0385 `ctutils` fix). `scripts/check-msrv.sh`
   asserts Cargo.toml + ci.yml + flake.nix + docs/MSRV.md agree; the CI
-  `msrv-consistency` job runs it. Dependency pins must keep 1.86 buildable
+  `msrv-consistency` job runs it. Dependency pins must keep the MSRV buildable
   (see the 2026-12-11 pin-back in CHANGELOG).
 - **`Cargo.lock` is committed** (Nix reproducibility); `git add -f
   Cargo.lock` if dropped.
@@ -156,9 +156,11 @@ invariant and uses `try_from`/`saturating_*` instead of `as`/unchecked math.
 - Supply chain: BOTH `cargo audit` AND `cargo deny check` (verify-gate +
   CI supply-chain job). `cargo supply-chain publishers` is an
   informational publisher-ownership sweep when reviewing Cargo.lock bumps.
-- The dependency pins that keep MSRV: `aes 0.9.2`, `ctutils 0.4.2`,
-  `generator 0.8.11`, `proptest 1.11.0` (newer releases require rustc
-  beyond 1.86; `cargo update` re-breaks this — re-pin with `--precise`).
+- The dependency pins that keep MSRV: `aes 0.9.2` (0.9.3+ needs 1.89),
+  `generator 0.8.11` (0.8.12+ needs 1.95, via loom), `proptest 1.11.0`
+  (1.12+ needs 1.88); `ctutils` is UNPINNED at >= 0.4.9 since the MSRV
+  moved to 1.87 for its security fix. `cargo update` re-breaks these —
+  re-pin with `--precise` when it does.
 
 ## Scope discipline
 

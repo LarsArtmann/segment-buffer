@@ -9,7 +9,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     crane.url = "github:ipetkov/crane";
-    # rust-overlay gives us pinned MSRV (1.86) and nightly toolchains
+    # rust-overlay gives us pinned MSRV (1.87) and nightly toolchains
     # alongside whatever nixpkgs' default stable happens to be.
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
@@ -44,11 +44,11 @@
           craneLib = inputs.crane.mkLib pkgs;
 
           # MSRV-pinned crane: proves `packages.default` builds on the crate's
-          # declared floor (1.86), not just on whatever nixpkgs stable ships.
+          # declared floor (1.87), not just on whatever nixpkgs stable ships.
           # The checks (test/clippy/doc) keep using `craneLib` (stable) for
           # broader coverage; only the shipped package is MSRV-locked.
           craneLibMsrv = (inputs.crane.mkLib pkgsRust).overrideToolchain (
-            p: p.rust-bin.stable."1.86.0".minimal
+            p: p.rust-bin.stable."1.87.0".minimal
           );
 
           # Source filtered to Cargo-relevant files for build caching.
@@ -139,17 +139,17 @@
               ];
             };
 
-            # MSRV verification shell — pinned Rust 1.86 (the floor declared in
+            # MSRV verification shell — pinned Rust 1.87 (the floor declared in
             # Cargo.toml's `rust-version`). Use this to validate that the crate
             # actually compiles on its declared MSRV:
             #
             #   nix develop .#msrv -c cargo check --all-targets --features encryption
             #
-            # (Note: `cargo +1.86.0` syntax is rustup-only and does NOT work
+            # (Note: `cargo +1.87.0` syntax is rustup-only and does NOT work
             # inside a Nix shell — use the shell's cargo directly.)
             msrv = pkgs.mkShell {
               packages = [
-                pkgsRust.rust-bin.stable."1.86.0".default
+                pkgsRust.rust-bin.stable."1.87.0".default
                 pkgs.pkg-config
                 pkgs.zstd
               ];
@@ -185,9 +185,12 @@
                 homepage = "https://github.com/LarsArtmann/segment-buffer";
                 license = licenses.asl20;
                 # Library-only crate: the build produces rlibs, no executable,
-                # so null documents the absence (nix run is served by the
-                # fuzz-* apps instead).
-                mainProgram = null;
+                # so mainProgram is deliberately OMITTED — `mainProgram = null`
+                # documents the absence in nixpkgs terms, but nix >= 2.2x
+                # materializes meta.mainProgram into the NIX_MAIN_PROGRAM env
+                # attribute and rejects a null there ("The `env` attribute set
+                # can only contain derivation, string, boolean or integer
+                # attributes"). `nix run` is served by the fuzz-* apps.
                 maintainers = [
                   {
                     name = "Lars Artmann";
