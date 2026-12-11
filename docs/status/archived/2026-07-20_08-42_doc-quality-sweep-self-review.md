@@ -160,7 +160,7 @@ Sorted by impact / effort / customer-value. Bold = highest impact.
 | --- | ------------------------------------------------------------------------------------------------ | ------------------------------ | ------ |
 | 41  | Add a `deny.toml` check for the new `chacha20poly1305` publisher (cargo supply-chain)            | Supply-chain hygiene           | 5 min  |
 | 42  | Add `cargo doc` to the Nix `flake check` output (already there? verify)                          | Reproducible doc build         | 5 min  |
-| 43  | Pin `html_root_url` to a macro that reads `CARGO_PKG_VERSION` (custom build script)              | Auto-update on release         | 30 min |
+| ~~43~~  | Pin `html_root_url` to a macro that reads `CARGO_PKG_VERSION` (custom build script)              | Auto-update on release         | 30 min. **Won't implement — solved by the check-html-root-url.sh gate instead of a build-script macro.** |
 | 44  | Add `#[doc(cfg(feature = "loom"))]` to the loom-gated re-exports                                 | Feature-gate badge consistency | 5 min  |
 | 45  | Add `#[doc(cfg(feature = "fuzz"))]` to `fuzz_hooks` module                                       | Feature-gate badge consistency | 5 min  |
 | 46  | Consider `doc = include_str!("../docs/architecture.md")` for the crate root                      | Rich architecture docs         | 30 min |

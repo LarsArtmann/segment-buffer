@@ -119,7 +119,7 @@ Sorted by impact × value ÷ effort. Bold = highest leverage. ⚠ = decision, no
 9. **Add `examples/bring_your_own_cipher.rs` to the CI example-build matrix** — confirm it's actually built by CI today (it should be via `cargo build --examples --features encryption`, but verify).
 10. **Add `lychee` to CI's required status checks** (today it's in `ci.yml` but may not be in the branch-protection required-checks list — verify via `gh api repos/LarsArtmann/segment-buffer/branches/master/protection`).
 11. **Consider enabling `clippy::missing_docs` (the rustc lint, not the clippy ones) as deny** to complement the two I added — would surface any future public item lacking a doc comment. Spot-check first for violations.
-12. **Add a `pre-commit` hook sample** that runs `scripts/verify-gate.sh --no-supply-chain --no-loom` (the fast subset) — structural enforcement of the gate.
+12. **Add a `pre-commit` hook sample** that runs `scripts/verify-gate.sh --no-supply-chain --no-loom` (the fast subset) — structural enforcement of the gate. **Superseded — BuildFlow owns the pre-commit quality gate (buildflow precommit install).**
 13. **Tighten AGENTS.md rule 9** (release-tag green-check) into a `scripts/pre-release.sh` that hard-fails if `gh run list` isn't green — operationalizes the rule.
 
 ### Documentation polish (real follow-ups, not busywork)

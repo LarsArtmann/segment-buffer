@@ -102,7 +102,7 @@ Nothing is permanently broken. But three process mistakes were made:
 ### CI / supply chain
 
 19. Run `cargo supply-chain publishers` on the historical versions to audit who can publish the dependency tree.
-20. Verify the weekly `supply-chain-report.yml` job reflects the now-complete version set.
+20. Verify the weekly `supply-chain-report.yml` job reflects the now-complete version set. — done — the weekly workflow exists and runs; every release is published on both crates.io and GitHub releases
 21. Check if `cargo deny` has any advisories against the historical dependency sets.
 
 ### Testing

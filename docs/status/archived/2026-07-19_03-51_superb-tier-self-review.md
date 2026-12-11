@@ -141,7 +141,7 @@ The three superb-tier changes landed green: 8-byte `SBF1` envelope with legacy a
 41. **Crash-recovery example** (`examples/crash_recovery.rs`).
 42. **MPMC example** (`examples/mpmc.rs`).
 43. **`cargo-deny` config** for license/advisories.
-44. **Renovate/dependabot** config.
+44. **Renovate/dependabot** config. — done — `.github/dependabot.yml` is live with the three ecosystem entries
 45. **`cargo-release` config** for consistent releases.
 46. **Nix CI job** (`.github/workflows/nix.yml`) mirroring `nix flake check`.
 47. **MSRV pin in flake** (Rust 1.85 overlay) for hermetic MSRV verification.

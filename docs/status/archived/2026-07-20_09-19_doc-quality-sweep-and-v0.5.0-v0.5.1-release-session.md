@@ -178,7 +178,7 @@ All three still said "Durable bounded queue" after v0.5.0 shipped. The release w
 7. **README "Install" section** — add a one-line note that `--features encryption` is needed for the built-in ciphers. Currently the install block mentions it only in a comment.
 8. **`examples/encrypted.rs`** — update to use `recommended_cipher()` (XChaCha20) as the primary example, with AES-GCM as the legacy compat note. Currently it leads with AES-GCM.
 9. **`docs/CIPHERS.md` `rand` version in the bring-your-own snippet** — still says `rand = "0.8"`; should be `0.10` (the crate moved to rand 0.10 in v0.5.0).
-10. **Pin lychee version in CI** to avoid surprise breakage from upstream releases.
+10. **Pin lychee version in CI** to avoid surprise breakage from upstream releases. — done — the lychee-action is SHA-pinned in ci.yml
 
 ### High impact, medium effort
 
