@@ -1,5 +1,5 @@
 {
-  description = "Durable bounded queue with zstd+CBOR segment files, ack-based deletion, and crash recovery";
+  description = "High-throughput local buffer for cloud sync: spools batches to zstd+CBOR segment files with ack-based deletion and filename-based crash recovery";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -115,6 +115,11 @@
                 cargo-nextest
                 bacon
                 curl
+                # Supply-chain scanners invoked by buildflow (cargo-audit,
+                # cargo-deny) and verify-gate.sh; without them buildflow
+                # falls back to `nix run nixpkgs#...` without project deps.
+                cargo-audit
+                cargo-deny
                 # Formatters invoked by buildflow via `nix develop --command <tool>`.
                 # nixfmt also backs the treefmt config below (programs.nixfmt).
                 nixfmt
@@ -176,8 +181,20 @@
               cargoExtraArgs = "--features encryption";
               doCheck = false;
               meta = with lib; {
-                description = "Durable bounded queue with zstd+CBOR segment files";
+                description = "High-throughput local buffer for cloud sync: zstd+CBOR segment spool with ack-based deletion";
+                homepage = "https://github.com/LarsArtmann/segment-buffer";
                 license = licenses.asl20;
+                # Library-only crate: the build produces rlibs, no executable,
+                # so null documents the absence (nix run is served by the
+                # fuzz-* apps instead).
+                mainProgram = null;
+                maintainers = [
+                  {
+                    name = "Lars Artmann";
+                    github = "LarsArtmann";
+                  }
+                ];
+                platforms = platforms.unix;
               };
             }
           );
@@ -233,8 +250,11 @@
           #   nix run .#fuzz-recovery -- --max-len=4096
           apps =
             let
-              mkFuzzApp = target: {
+              mkFuzzApp = target: description: {
                 type = "app";
+                meta = {
+                  inherit description;
+                };
                 program = "${pkgs.writeShellScriptBin "fuzz-${target}" ''
                   set -euo pipefail
                   export PATH="${
@@ -257,8 +277,8 @@
               };
             in
             {
-              fuzz-corrupted-read = mkFuzzApp "fuzz_corrupted_read";
-              fuzz-recovery = mkFuzzApp "fuzz_recovery";
+              fuzz-corrupted-read = mkFuzzApp "fuzz_corrupted_read" "Fuzz decode_segment against corrupted segment bytes";
+              fuzz-recovery = mkFuzzApp "fuzz_recovery" "Fuzz crash recovery against arbitrary segment directories";
             };
         };
     };
