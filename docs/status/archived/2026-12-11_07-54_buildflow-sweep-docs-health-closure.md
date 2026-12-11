@@ -1,5 +1,7 @@
 # Status Report: BuildFlow Findings Sweep + Docs-Health Closure
 
+> **Live remainder:** superseded by docs/status/2026-12-11_18-48_buildflow-sweep-completion-all-gates-green.md; every item in this snapshot was closed or routed before the move.
+
 **Date:** 2026-12-11 07:54 CET
 **Author:** Crush (session prompted by Lars: "fix all warnings and errors for this project")
 **Trigger:** `buildflow --fix --build-mode=full` exited 69 with 41/48 steps green, 28 findings (1 hard nix-build failure, 3 error-severity tools, 8 detect-only tools reporting).
