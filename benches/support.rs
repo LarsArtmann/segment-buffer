@@ -19,6 +19,7 @@
     clippy::nursery
 )]
 
+use criterion::measurement::Measurement;
 use criterion::BenchmarkGroup;
 use segment_buffer::{SegmentBuffer, SegmentConfig};
 use serde::{Deserialize, Serialize};
@@ -105,7 +106,7 @@ pub fn open_populated(n: usize) -> (SegmentBuffer<Item>, tempfile::TempDir) {
 /// `bench_read_vs_for_each` and `bench_iter_from` measure `read_from` and
 /// `for_each_from` on an identical in-memory buffer; the former stops there,
 /// the latter adds `iter_from` as a third variant.
-pub fn bench_read_variants<W: criterion::Measurement>(
+pub fn bench_read_variants<W: Measurement>(
     group: &mut BenchmarkGroup<'_, W>,
     n: usize,
     buf: &SegmentBuffer<Item>,
