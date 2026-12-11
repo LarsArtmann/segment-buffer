@@ -804,9 +804,9 @@ for the deferred-to-v0.6 items with rationale.
   the legacy-compatible `AesGcmCipher`). Writes `[24-byte nonce][ciphertext
   - 16-byte Poly1305 tag]`. Eliminates AES-GCM's 2³²-message-per-key limit
 via the 24-byte extended nonce; constant-time in software (no AES-NI
-dependency). The `SegmentConfigBuilder::recommended_cipher(key)`helper
-installs`XChaCha20Poly1305Cipher`— the recommended choice for new
-buffers. Legacy AES-GCM segments still read via`AesGcmCipher`.
+dependency). The `SegmentConfigBuilder::recommended_cipher(key)` helper
+installs `XChaCha20Poly1305Cipher` — the recommended choice for new
+buffers. Legacy AES-GCM segments still read via `AesGcmCipher`.
 - **`IoSite` enum** (`Dir` / `Segment(PathBuf)` / `Unknown`) replaces the
   `Option<PathBuf>` on `SegmentError::Io`. Makes the "no path" case
   explicit (was an overload of `None` covering both "directory-level
@@ -1410,7 +1410,7 @@ shape and `CipherError` field visibility changed; bump your dependency with
 - **`CipherError` is now opaque** with private fields and two constructors — `CipherError::msg` (no cause) and `CipherError::with_source` (preserves the underlying AEAD error for `std::error::Error::source()` chaining). The previous `pub String` field is private; cipher implementations no longer need to know about segment paths (the I/O layer still attaches them when promoting to `SegmentError::Cipher`). `AesGcmCipher` now routes its underlying AEAD failure through `source()` instead of flattening it into a `format!`.
 - **`len()` and `is_empty()`** standard collection methods on `SegmentBuffer` (semantic aliases of `pending_count() == 0` for idiomatic call sites).
 - **`BufferStats` struct + `SegmentBuffer::stats()`** — point-in-time snapshot of `pending_count`, `latest_sequence`, `head_sequence`, `next_sequence`, `approx_disk_bytes`, `max_size_bytes`, and `store_pressure` captured under a single mutex acquisition (no torn reads between calls).
-- **`SegmentRange::new(start, end)`** constructor that `debug_assert`s the `start <= end` invariant at construction. Parse-time validation stays loose so legacy files in the wild are surfaced, not dropped.
+- **`SegmentRange::new(start, end)`** constructor that asserts the `start <= end` invariant at construction via `debug_assert`. Parse-time validation stays loose so legacy files in the wild are surfaced, not dropped.
 - **Static `Send + Sync` assertion** on `SegmentBuffer<T>` — turns the documented MPMC thread-safety guarantee into a compile-time contract.
 - **`#[must_use]`** on `latest_sequence`, `pending_count`, `len`, `is_empty`, `store_pressure`, `is_overloaded`, and `stats` so accidental discards surface as warnings.
 - **Property-based tests** (`proptest`): filename bijection, payload bijection, envelope identity, encrypted roundtrip with a varied key (256 cases per `cargo test`), plus CI-runnable analogues of both `cargo-fuzz` targets (corrupted-segment read never panics; recovery over arbitrary directory contents never panics).
