@@ -45,24 +45,8 @@ fn bench_read_vs_for_each(c: &mut Criterion) {
         // Shared buffer is correct because both operations are READ-ONLY —
         // they do not modify `unflushed`. The buffer state is constant across
         // iterations, mirroring the production "hot buffer" case.
-        let (buf, _tmp) = support::open_buffer(usize::MAX);
-        for i in 0..n as u64 {
-            buf.append(support::item(i)).unwrap();
-        }
-
-        group.bench_function(format!("read_from/{n}"), |b| {
-            b.iter(|| {
-                let items = buf.read_from(0, n).unwrap();
-                black_box(items.len());
-            });
-        });
-
-        group.bench_function(format!("for_each_from/{n}"), |b| {
-            b.iter(|| {
-                let count = buf.for_each_from(0, n, |_, _| {}).unwrap();
-                black_box(count);
-            });
-        });
+        let (buf, _tmp) = support::open_populated(n);
+        support::bench_read_variants(&mut group, n, &buf);
     }
 
     group.finish();
