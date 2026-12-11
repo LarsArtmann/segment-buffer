@@ -9,7 +9,7 @@
 **Ending commit:** `ccd272a` (docs: rebuild TODO_LIST after Pareto plan execution)
 **Working tree:** Clean. On `master`, up to date with `origin/master`.
 **CI:** Green on all 4 most recent runs (CI + Nix, across the last 2 pushes).
-**Plan:** [`docs/planning/2026-08-11_05-12_post-v0-6-0-pareto-code-quality-ci-hardening.md`](../planning/2026-08-11_05-12_post-v0-6-0-pareto-code-quality-ci-hardening.md)
+**Plan:** [`docs/planning/2026-08-11_05-12_post-v0-6-0-pareto-code-quality-ci-hardening.md`](../../planning/2026-08-11_05-12_post-v0-6-0-pareto-code-quality-ci-hardening.md)
 
 ---
 
