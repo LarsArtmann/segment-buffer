@@ -106,6 +106,7 @@ pub fn open_populated(n: usize) -> (SegmentBuffer<Item>, tempfile::TempDir) {
 /// `bench_read_vs_for_each` and `bench_iter_from` measure `read_from` and
 /// `for_each_from` on an identical in-memory buffer; the former stops there,
 /// the latter adds `iter_from` as a third variant.
+#[allow(dead_code)] // only the two read benches use this; other bench binaries see it as dead
 pub fn bench_read_variants<W: Measurement>(
     group: &mut BenchmarkGroup<'_, W>,
     n: usize,
