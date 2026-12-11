@@ -1,5 +1,7 @@
 # Status Report: Docs-Health Full Sweep — Annotate, Harvest, Archive (v0.6.0)
 
+> **Live remainder:** every open item is struck with a verdict, routed to TODO_LIST.md / ROADMAP.md, or resolved inline; live work continues in TODO_LIST.md.
+
 **Date:** 2026-08-11 04:23 CEST
 **Session scope:** Execute the docs-health skill (AUDIT mode) against all
 active `2026-08-*` status/planning/perf files. Annotate, harvest, archive.

@@ -1,5 +1,7 @@
 # Status Report: Post-Pareto D5/D6/D9 Implementation
 
+> **Live remainder:** every open item is struck with a verdict, routed to TODO_LIST.md / ROADMAP.md, or resolved inline; live work continues in TODO_LIST.md.
+
 **Date:** 2026-08-12 11:09 UTC+2
 **Session scope:** Implement three TODO_LIST items from the post-v0.6.0 Pareto plan:
 D9 (Hash derives), D5 (nightly benchmark CI), D6 (jscpd duplication gate).

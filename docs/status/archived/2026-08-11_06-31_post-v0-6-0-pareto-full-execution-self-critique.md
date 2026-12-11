@@ -1,5 +1,7 @@
 # Status Report: Post-v0.6.0 Pareto Plan — Full Execution
 
+> **Live remainder:** every open item is struck with a verdict, routed to TODO_LIST.md / ROADMAP.md, or resolved inline; live work continues in TODO_LIST.md.
+
 **Date:** 2026-08-11 06:31 CEST
 **Session start:** ~05:15 CEST
 **Author:** Crush execution session

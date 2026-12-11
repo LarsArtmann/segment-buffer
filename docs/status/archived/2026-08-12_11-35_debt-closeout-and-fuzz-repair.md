@@ -1,5 +1,7 @@
 # Status Report: Post-Pareto D5/D6/D9 Debt Close-Out + Nightly Fuzz Repair
 
+> **Live remainder:** every open item is struck with a verdict, routed to TODO_LIST.md / ROADMAP.md, or resolved inline; live work continues in TODO_LIST.md.
+
 **Date:** 2026-08-12 11:35 UTC+2
 **Session scope:** Close the debt left by the D5/D6/D9 implementation session
 (AGENTS.md drift, jscpd gotchas, full-gate verification, FEATURES.md, status-report
