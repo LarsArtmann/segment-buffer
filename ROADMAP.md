@@ -75,6 +75,12 @@ for the full layout, migration path, and trigger conditions.
   persists criterion baselines and uploads reports as artifacts. A richer
   story (trend charts, PR-comment regression summaries, alert thresholds)
   would make regressions more visible to humans, not just archived.
+- **Memory usage benchmark** (peak RSS under load). No bench target today
+  measures allocator behavior; sampling RSS alongside a mixed read/write
+  workload would close the gap.
+- **Large payload bench** (1KB-10KB per item at scale). Current benches use
+  small records; large payloads shift the zstd/CBOR cost balance and the
+  batch-size sweet spot.
 
 ---
 
