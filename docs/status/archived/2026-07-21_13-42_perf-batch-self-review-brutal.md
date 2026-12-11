@@ -131,7 +131,7 @@ Sorted roughly by impact/effort. Numbers in brackets are my honest uncertainty, 
 38. **Consider a `docs/EXAMPLES.md` index** if the examples directory grows past ~12 files (currently 11 + the new one = 12).
 39. **Review whether `examples/cloud_sync.rs`** should reference the background_flush pattern for the producer side.
 40. **Consider a property test for the tuning guide's code snippets** — compile-check them as doctests so they don't rot.
-41. **Add a `cargo doc` linkcheck** for the new AGENTS.md cross-links to ensure they resolve.
+41. **Add a `cargo doc` linkcheck** for the new AGENTS.md cross-links to ensure they resolve. ~~ **Won't implement — rustdoc does not check markdown links; the lychee gate (verify-gate + CI) covers AGENTS.md cross-links.**
 42. **Review the `docs/DOMAIN_LANGUAGE.md`** — does "flush", "worker", "backpressure" need glossary entries given the new pattern doc?
 43. **Consider whether the "Flush offloading" AGENTS.md section** should be in `docs/DOMAIN_LANGUAGE.md` instead (it's domain terminology, not non-obvious context).
 44. **Audit the plan doc's §3 table** — update statuses to "shipped/cancelled" so a future reader doesn't think the worker is still pending.

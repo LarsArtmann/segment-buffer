@@ -97,12 +97,12 @@ Nothing is permanently broken. But three process mistakes were made:
 15. Update `FEATURES.md` if it references a specific latest version.
 16. Update `TODO_LIST.md` with a "release infrastructure" section tracking items 1, 2, 11, 12, 13, 14 above.
 17. Add a "Version history" table to the README or a new `docs/VERSIONS.md` showing all 8 versions with dates + one-line summaries, linking to both crates.io and GitHub release pages.
-18. Verify the CHANGELOG footer links (lines 744-752) all resolve now that v0.1.0 exists — run the CI link checker or `lychee` locally.
+18. Verify the CHANGELOG footer links (lines 744-752) all resolve now that v0.1.0 exists — run the CI link checker or `lychee` locally.~~
 
 ### CI / supply chain
 
 19. Run `cargo supply-chain publishers` on the historical versions to audit who can publish the dependency tree.
-20. Verify the weekly `supply-chain-report.yml` job reflects the now-complete version set. — done — the weekly workflow exists and runs; every release is published on both crates.io and GitHub releases
+20. ~~Verify the weekly `supply-chain-report.yml` job reflects the now-complete version set.~~ — done — the weekly workflow exists and runs; every release is published on both crates.io and GitHub releases
 21. Check if `cargo deny` has any advisories against the historical dependency sets.
 
 ### Testing

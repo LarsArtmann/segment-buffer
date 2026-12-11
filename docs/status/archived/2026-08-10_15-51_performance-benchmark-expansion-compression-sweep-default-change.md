@@ -232,7 +232,7 @@ At 8 threads, `append_all` is **3.6x faster** than `append`. The mutex contentio
 36. **Run full `scripts/verify-gate.sh` end-to-end** (including loom, lychee, supply-chain, nix flake check) — has not been run this session.
 37. **Audit `nix.yml` and `fuzz.yml`** for parity with the local gate (the parity audit covered `ci.yml` only).
 38. **Consider adding `bench_concurrent_append` to CI** as a non-blocking perf-regression check.
-39. **Consider adding the compression sweep to a weekly CI job** (like supply-chain-report).
+39. **Consider adding the compression sweep to a weekly CI job** (like supply-chain-report).~~
 40. **Tag a release** if the changes are stable (v0.5.7 with default compression level 1).
 
 ### Testing
