@@ -31,6 +31,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `scripts/verify-gate.sh` now includes a `jscpd` gate (19 gates total).
+- **CI runs on the fleet's ubuntu runner lanes.** The macOS matrix leg was
+  removed and `runs-on` pinned to `ubuntu-latest` (fleet cue policy
+  `#CIWorkflow`); the actionlint job now runs the nixpkgs actionlint binary
+  via a SHA-pinned installer instead of the unpinned
+  `docker://rhysd/actionlint:latest` image, and the workflow declares
+  `permissions: contents: read`.
+- **Dependencies pinned back to the MSRV (rustc 1.86) floor.** A
+  dependency sweep had pulled in `aes 0.9.4` (needs rustc 1.89), `ctutils
+  0.4.9` (1.87), `generator 0.8.13` (1.95, via loom 0.7.3), and `proptest
+  1.12.0` (1.88), breaking the nix/MSRV build. Pinned to `aes 0.9.2`,
+  `ctutils 0.4.2`, `generator 0.8.11`, `proptest 1.11.0`.
+- **cargo-deny policy updated** for the zstd 0.13.6 family: `BSD-3-Clause`
+  added to the license allow list, and the three structurally-required
+  duplicate-version pairs (`syn`, `windows-sys`, `windows-link`) recorded
+  as explicit `[bans] skip` decisions.
+- **Dependabot groups minor and patch bumps** across all three update
+  entries so grouped semver-safe bumps land as one PR each.
+- **Benchmark duplication removed:** the concurrent-append bench setup was
+  extracted into shared helpers (`setup_buffer`, `run_writers`), and the
+  read-variant benches share `support::open_populated` +
+  `support::bench_read_variants`. The intentional example preambles are
+  marked with `jscpd:ignore` so the gate keeps hunting real clones.
 
 
 ## [0.6.0] - 2026-08-10
