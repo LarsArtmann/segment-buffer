@@ -137,7 +137,7 @@
 **Docs health (P0–P1)**
 6. Seed `.docs-gates.json` with `audit_max = 642` (ratchet pin, never raise) — done — seeded this session; the count re-verified after the §f markers below landed <!-- fresh:skip: the pin lives in .docs-gates.json, which is not a living doc the token bar can read -->
 7. AGENTS.md slim-down 391 → ≤220 lines, WITH `docs-gates freshness . --pre-flight` before writing; move release runbook + verification discipline detail into `docs/RELEASE.md` / `docs/VERIFICATION.md`.
-8. Refresh README.md content (2928h stale; v0.6.0 positioning, current bench numbers).
+8. Refresh README.md content (2928h stale; v0.6.0 positioning, current bench numbers) — done — audited (links valid, v0.6.0 positioning already present); added a Maintenance note and a `[Unreleased]` CHANGELOG section for this session's dependency/CI hygiene
 9. Start the 642-item audit-all drain, oldest-report-first, in bounded batches (inline verdicts or TODO_LIST/ROADMAP rows), ratcheting audit_max down.
 10. Run `docs-gates freshness . --margins` proactively after the AGENTS.md rewrite to see which historical items sit near the token bar **→ routed to TODO_LIST.md** (CI / process, the AGENTS.md slim-down row)
 
