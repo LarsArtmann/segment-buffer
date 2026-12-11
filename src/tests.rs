@@ -549,7 +549,7 @@ fn concurrency_batch_or_interval_min_4_writers_10k_events() {
 ///
 /// Under concurrent `read_from` + `delete_acked`, `read_from` may return a
 /// spurious `SegmentError::Io` (`NotFound`) when the deleter removes a segment
-/// between the reader's scan and its file read. This is not a bug: the deleted
+/// between the reader's scan and its file read. This is not a bug. The deleted
 /// segment was already acknowledged. The invariant this test proves is that
 /// `read_from` **never returns wrong data** — every item the reader
 /// successfully deserializes has the correct sequence-to-value mapping.
