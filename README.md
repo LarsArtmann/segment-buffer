@@ -298,6 +298,13 @@ for methodology, and [docs/PERFORMANCE.md](docs/PERFORMANCE.md) for the full
 impact-ordered tuning guide. The default `Throughput` durability policy
 (now the default since v0.6.0) removes the per-flush fsync entirely.
 
+**Maintenance (2026-12):** the dependency tree is pinned to the MSRV
+(1.86) floor, CI runs on the fleet's ubuntu runner lanes with SHA-pinned
+actions and read-only workflow permissions, and the duplication and
+supply-chain gates stay wired into both CI and `scripts/verify-gate.sh`.
+See the `[Unreleased]` section of
+[CHANGELOG.md](CHANGELOG.md) for details.
+
 ---
 
 _Extracted from monitor365 (private), proven on 597M+ events._
