@@ -61,7 +61,7 @@ encryption` all pass.
 - ~~**Release v0.5.5.**~~ done at `8e2bcbf` — tagged, pushed, published to
   crates.io, GitHub release created. All release steps shipped.
   - ~~**Done:** version bump, `html_root_url` bump, CHANGELOG section, local~~
-    ~~verification, and a release commit (`8e2bcbf`).~~
+    ~~verification, and a release commit (`8e2bcbf`).~~ done at `8e2bcbf`
   - ~~**Not done:** `git tag v0.5.5`, push tags, create GitHub release, verify~~
     ~~crates.io publish.~~ done at `8e2bcbf`
 - ~~**Post-release documentation refresh.**~~ done — `FEATURES.md` version

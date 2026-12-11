@@ -119,9 +119,9 @@ At 8 threads, `append_all` is **3.6x faster** than `append`. The mutex contentio
 ## c) NOT STARTED
 
 1. ~~**CHANGELOG `[Unreleased]` entry** for all session changes (CI hardening, LIMITATIONS.md, benchmark expansion, compression sweep, default level change).~~ done — updated in v0.5.7 release
-2. ~~**`cargo bench` re-run** after the default compression level change to update the PERFORMANCE.md baseline.~~ open — tracked in TODO_LIST.md
-3. ~~**Memory usage benchmark** (peak RSS under load) — mentioned as a gap, not addressed.~~ aspirational, not tracked
-4. ~~**Large payload (1KB-10KB/item) bench** at scale — mentioned as a gap, not addressed.~~ aspirational, not tracked
+2. ~~**`cargo bench` re-run** after the default compression level change to update the PERFORMANCE.md baseline.~~ **Won't implement — PERFORMANCE.md no longer exists in the repo; perf data lives under docs/perf/**
+3. ~~**Memory usage benchmark** (peak RSS under load) — mentioned as a gap, not addressed.~~ **→ routed to ROADMAP.md** (Tooling direction, benchmark ideas)
+4. ~~**Large payload (1KB-10KB/item) bench** at scale — mentioned as a gap, not addressed.~~ **→ routed to ROADMAP.md** (Tooling direction, benchmark ideas)
 
 ---
 
