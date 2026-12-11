@@ -69,8 +69,8 @@ a fresh buffer (or at the recovery-determined value after `open`).
 
 ### `unflushed` (pending)
 
-The in-memory `Vec<T>` of items that have been `append`ed but not yet
-written to a segment file. Lives inside the `parking_lot::Mutex<Inner>`.
+The in-memory `Vec<T>` of items that have been appended (via `append`) but
+not yet written to a segment file. Lives inside the `parking_lot::Mutex<Inner>`.
 Flushed to disk by the configured [`FlushPolicy`](#flushpolicy) or by an
 explicit `flush()` call.
 
