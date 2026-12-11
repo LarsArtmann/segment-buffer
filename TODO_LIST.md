@@ -72,6 +72,19 @@ Status legend: `[ ]` pending · `[~]` in progress.
   publish, GitHub release.
   Source: debt-closeout report §f item 36.
 
+- `[ ]` **Slim AGENTS.md to the 220-line budget.** Move the release runbook
+  and verification-discipline detail into `docs/RELEASE.md` /
+  `docs/VERIFICATION.md`, running `docs-gates freshness . --pre-flight` and
+  the `--margins` report around the rewrite so historical items keep their
+  token quorum.
+  Source: buildflow preflight warn (391 lines vs 220 max).
+
+- `[ ]` **(repo: BuildFlow) Document the `BUILDFLOW_NO_RESULT_CACHE=1`
+  stale-result bypass.** Result-cache keys cover matched files only, so a
+  finding can replay after its cause was deleted; the bypass and its
+  tradeoffs belong in the BuildFlow docs, not per-repo workarounds.
+  Source: buildflow failure-triage reference, hit during the 2026-12-11 sweep.
+
 ---
 
 ## See also
