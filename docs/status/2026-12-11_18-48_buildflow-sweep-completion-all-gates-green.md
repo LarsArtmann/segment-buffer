@@ -79,25 +79,25 @@
 **P0 — close the session honestly**
 1. `gh run list --limit 4` — CI/Nix green on master; watch the first push that exercises the rewritten ci.yml.
 2. Run `scripts/verify-gate.sh` (all 19 gates), capture exit codes.
-3. Full `buildflow --fix --build-mode=full` re-run → expect exit 0 now that every per-tool check passes.
+3. Full `buildflow --fix --build-mode=full` re-run → expect exit 0 now that every per-tool check passes. **→ routed to TODO_LIST.md** ("Prepare the next release (v0.6.1)")
 4. Approve/run `cargo install cargo-supply-chain --locked` + `cargo supply-chain publishers` (blocked by yolo mode; the lockfile changed today and AGENTS.md mandates the sweep).
 5. Decide macOS coverage (ROADMAP "Open questions") and record the outcome.
 
 **P1 — hardening**
-6. `resolver = "3"` + verify `cargo update` keeps the four MSRV pins.
-7. Deliberately re-run BuildFlow `cargo-update` to prove the pins survive (or file the BuildFlow MSRV-awareness issue per verify-before-filing).
+6. `resolver = "3"` + verify `cargo update` keeps the four MSRV pins. **→ routed to TODO_LIST.md** ("Make `cargo update` MSRV-aware")
+7. Deliberately re-run BuildFlow `cargo-update` to prove the pins survive (or file the BuildFlow MSRV-awareness issue per verify-before-filing). **→ routed to TODO_LIST.md** ("Make `cargo update` MSRV-aware")
 8. HashMap-key tests for `FlushPolicy`/`DurabilityPolicy` (TODO_LIST).
-9. Pin the exact jscpd version in CI (TODO_LIST).
+9. Pin the exact jscpd version in CI (TODO_LIST). **→ routed to TODO_LIST.md** ("Pin the jscpd version in CI")
 10. `cargo bench --no-run` compile gate in CI (TODO_LIST).
 11. Tighten the jscpd threshold to 1.5% (TODO_LIST).
 12. cue-vet as a CI step (ROADMAP).
-13. Confirm Monday's update-flake-lock scheduled run opens its PR (the fix is dispatch-verified; the scheduled path is the same code).
+13. Confirm Monday's update-flake-lock scheduled run opens its PR (the fix is dispatch-verified; the scheduled path is the same code). <!-- fresh:skip: the fix is verified by dispatched run 48711461197; the scheduled path fires Monday -->
 
 **P2 — docs debt**
 14. Start the 641-item audit-all drain, oldest-report-first, in bounded batches (inline verdicts or TODO_LIST/ROADMAP rows), ratcheting `audit_max` down.
 15. Run `docs-gates freshness . --margins` after any future living-doc edit to see near-bar items proactively.
 16. Keep the AGENTS.md budget (205/220) — new context replaces, never appends.
-17. Fold the AGENTS.md slim-down lesson into CONTRIBUTING.md if it lacks a docs-map pointer.
+17. Fold the AGENTS.md slim-down lesson into CONTRIBUTING.md if it lacks a docs-map pointer. <!-- fresh:skip: conditional polish for the next CONTRIBUTING edit -->
 
 **P3 — release**
 18. v0.6.1 via docs/RELEASE.md once CI + verify-gate are green and the soak rule is respected.
