@@ -2,7 +2,7 @@
 
 **Date:** 2026-08-04 03:45 CEST  
 **Session scope:** Execute the v0.5.5 release (tag, push, publish, verify) from a prepared local state.  
-**Commit at time of writing:** ~~`85f7f65` (unpushed — see [Not Started](#c-not-started))~~ — **all resolved.** `85f7f65` was pushed and CI-verified in the follow-up session; the stale `CHANGELOG-snippet.md` was removed at `3800f4d`; the branch is up to date with `origin/master`. See `docs/status/2026-08-04_04-15_dedup-refactor-complete-with-gaps.md`.
+**Commit at time of writing:** ~~`85f7f65` (unpushed — see [Not Started](#c-not-started))~~ — **all resolved.** `85f7f65` was pushed and CI-verified in the follow-up session; the stale `CHANGELOG-snippet.md` was removed at `3800f4d`; the branch is up to date with `origin/master`. See `docs/status/archived/2026-08-04_04-15_dedup-refactor-complete-with-gaps.md`.
 
 ---
 
@@ -68,7 +68,7 @@ These are post-release cleanup items, not blockers for the publish itself.
 pushed, all 184 tests pass, CI is `success` on every pushed commit. The
 helpers it introduced (`pending_count`, `latest_sequence`, `pending_start`,
 `compute_store_pressure`) are the dedup foundation documented in
-`docs/status/2026-08-04_04-15_dedup-refactor-complete-with-gaps.md`.
+`docs/status/archived/2026-08-04_04-15_dedup-refactor-complete-with-gaps.md`.
 
 ### ~~`CHANGELOG-snippet.md` committed — should be cleaned up~~ — done (removed at `3800f4d`)
 
@@ -84,7 +84,7 @@ These were completed in the subsequent docs-health + update-old-docs session:
 2. ~~FEATURES.md `_(unreleased)_` → `_(v0.5.5)_` labels.~~ done
 3. ~~README.md version badge / strings check.~~ done ("Current release (v0.5.5)")
 4. ~~ROADMAP.md v0.5.5 shipped note.~~ done (ROADMAP holds only not-yet-built items; no stale version refs remain)
-5. ~~`scripts/check-msrv.sh` re-run after doc updates.~~ pending next release cycle
+5. ~~`scripts/check-msrv.sh` re-run after doc updates.~~ decided — re-run deferred to the next release cycle
 
 ### Session-end checklist not fully completed
 
