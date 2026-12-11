@@ -73,14 +73,31 @@ for the full layout, migration path, and trigger conditions.
 
 - **Result-diff benchmark reporting.** The nightly benchmark workflow
   persists criterion baselines and uploads reports as artifacts. A richer
-  story (trend charts, PR-comment regression summaries, alert thresholds)
-  would make regressions more visible to humans, not just archived.
+  story (trend-chart generation over time, a bench-comment step posting
+  regression summaries as PR comments, alerting that auto-opens an issue
+  when a benchmark regresses past 10%, and a queryable JSON history of
+  stored results) would make regressions more visible to humans, not just
+  archived.
 - **Memory usage benchmark** (peak RSS under load). No bench target today
   measures allocator behavior; sampling RSS alongside a mixed read/write
   workload would close the gap.
 - **Large payload bench** (1KB-10KB per item at scale). Current benches use
   small records; large payloads shift the zstd/CBOR cost balance and the
   batch-size sweet spot.
+- **Spelling gate (`typos` or codespell) for markdown + doc comments.** As
+  a BuildFlow provider so every fleet repo gets it, not a per-repo CI step.
+- **dependency-review-action on PRs.** Fails a PR that introduces a
+  vulnerable or license-incompatible dependency before it merges.
+- **`cargo-bisect-rustc` integration.** Scripted compiler bisection for
+  nightly-toolchain regressions like the 2026-08 fuzz E0606 break.
+
+### API surface ideas (raw)
+
+- **`PartialOrd`/`Ord` on `DurabilityPolicy`.** Would let callers rank
+  policies (Maximal > Segment > Throughput) for config merging and tests.
+- **`serde` derive on `FlushPolicy` + `DurabilityPolicy`.** Config-file
+  serialization for callers that persist their buffer config; a semver
+  surface decision, so it waits for a concrete consumer.
 
 ---
 
