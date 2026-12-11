@@ -66,13 +66,14 @@ fn run_writers<B>(buf: &Arc<SegmentBuffer<Item>>, n_threads: usize, body: B) -> 
 where
     B: Fn(&Arc<SegmentBuffer<Item>>, u64) + Send + Sync + 'static,
 {
+    let body = Arc::new(body);
     let barrier = Arc::new(std::sync::Barrier::new(n_threads + 1));
     let mut handles = Vec::with_capacity(n_threads);
     for t in 0..n_threads {
         let buf = buf.clone();
         let barrier = barrier.clone();
+        let body = Arc::clone(&body);
         let offset = (t * ITEMS_PER_THREAD) as u64;
-        let body = &body;
         handles.push(thread::spawn(move || {
             barrier.wait();
             body(&buf, offset);
@@ -100,7 +101,7 @@ fn bench_concurrent_append(c: &mut Criterion) {
             b.iter_with_setup(
                 || setup_buffer(),
                 |(buf, _tmp)| {
-                    black_box(run_writers(buf, n_threads, |buf, offset| {
+                    black_box(run_writers(&buf, n_threads, |buf, offset| {
                         for i in 0..ITEMS_PER_THREAD as u64 {
                             buf.append(Item {
                                 id: offset + i,
@@ -118,7 +119,7 @@ fn bench_concurrent_append(c: &mut Criterion) {
             b.iter_with_setup(
                 || setup_buffer(),
                 |(buf, _tmp)| {
-                    black_box(run_writers(buf, n_threads, |buf, offset| {
+                    black_box(run_writers(&buf, n_threads, |buf, offset| {
                         buf.append_all(make_items(offset, ITEMS_PER_THREAD)).unwrap();
                     }));
                 },
