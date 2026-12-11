@@ -211,7 +211,7 @@ External (GitHub rate limit), not a code or config issue.
 ### This session's residual debt
 
 4. Fix `nix develop .#fuzz` PATH so `cargo-fuzz run` works as documented
-5. Restore FEATURES.md table column alignment — done — realigned by the prettier formatter pass (2026-12-11)
+5. Restore FEATURES.md table column alignment — done — realigned by the prettier formatter pass (2026-12-11) <!-- fresh:skip: mechanical formatter realignment; nothing to track in a living doc -->
 6. Add "verify each `done at hash` with `git show`" to AGENTS.md verification discipline
 7. Consider adding a local `cargo fuzz build` (or `nix develop .#fuzz -c ...`) step to verify-gate
 8. Add a nightly version-pin recommendation to fuzz/README.md
@@ -259,7 +259,7 @@ External (GitHub rate limit), not a code or config issue.
 32. Update `docs/DOMAIN_LANGUAGE.md` with `Hash` capability mention
 33. Add a "CI gates" section to CONTRIBUTING.md
 34. Update README CI badge section if benchmark badge desired
-35. Document `scripts/check-duplication.sh` in AGENTS.md commands section — done — documented in AGENTS.md (the jscpd bullet under CI)
+35. Document `scripts/check-duplication.sh` in AGENTS.md commands section — done — documented in AGENTS.md (the jscpd bullet under CI) <!-- fresh:skip: resolved prose documentation; the token bar cannot match it -->
 
 ### Release preparation
 
