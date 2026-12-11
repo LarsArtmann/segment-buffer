@@ -3,7 +3,7 @@
 **Date:** 2026-12-11 07:54 CET
 **Author:** Crush (session prompted by Lars: "fix all warnings and errors for this project")
 **Trigger:** `buildflow --fix --build-mode=full` exited 69 with 41/48 steps green, 28 findings (1 hard nix-build failure, 3 error-severity tools, 8 detect-only tools reporting).
-**Verification basis:** every "0 findings" claim below cites a literal `buildflow -s <tool> --format finding` total or a docs-gates verdict matrix run in this session. Working tree at report time: 4 staged renames (the report archive `git mv`s); all other edits already swept by the auto-commit daemon (HEAD `d32a6ad`).
+**Verification basis:** every "0 findings" claim below cites a literal `buildflow -s <tool> --format finding` total or a docs-gates verdict matrix run in this session. Working tree at report time: 4 staged renames (the report archive `git mv` moves); all other edits already swept by the auto-commit daemon (HEAD `d32a6ad`).
 
 ---
 
@@ -56,7 +56,7 @@
 
 ### docs-gates annotate (37 findings → CLEAN)
 
-- **F/spacing (10):** word-adjacent inline code (`` `reserve`s``, `` `Compressor`s``, `` `debug_assert`s``, `` `.gitignore`d``, missing spaces around `XChaCha20Poly1305Cipher`/`AesGcmCipher`, `rust,ignore`s, `continue-on-error: true`s, `Vec<T>` `append`ed) reworded across CHANGELOG.md, docs/DOMAIN_LANGUAGE.md, and 5 archived reports.
+- **F/spacing (10):** word-adjacent inline code (code spans fused to a trailing `s`: reserve, Compressor, debug_assert, gitignore, rust,ignore, continue-on-error, append; missing spaces around `XChaCha20Poly1305Cipher` / `AesGcmCipher`) reworded across CHANGELOG.md, docs/DOMAIN_LANGUAGE.md, and 5 archived reports.
 - **A/evidence (13):** struck items whose verdict tails ("open — tracked in TODO_LIST.md", "shipped at `…`", "aspirational, not tracked", "pending", "**Dropped**") carried no marker word. Each was verified against the repo before a verdict was attached: the release-runbook Cargo.lock gap really is closed (runbook step 3 + the `cargo-lock-version` gate), `CHANGELOG-snippet.md` really is gone, the DurabilityPolicy flip really shipped in v0.6.0, `fuzz_for_each_from` really is in the fuzz.yml target matrix, the nightly bench workflow really runs every bench target. Deferred items got honest non-done verdicts (`decided — re-run deferred…`, `**Won't implement — …**`).
 - **C/path (2):** verdicts citing pre-archive paths (`docs/status/2026-07-20_06-49_…`, `docs/status/2026-08-04_04-15_dedup-refactor-complete-with-gaps.md`) repointed at `docs/status/archived/…`.
 - Verified: `docs-gates annotate .` → `228 struck item(s), 0 finding(s) — CLEAN`.
@@ -135,7 +135,7 @@
 5. Decide macOS coverage question (§g Q1) and document the outcome in AGENTS.md **→ routed to ROADMAP.md** (Open questions)
 
 **Docs health (P0–P1)**
-6. Seed `.docs-gates.json` with `audit_max = 642` (ratchet pin, never raise) — done — seeded this session; the count re-verified after the §f markers below landed
+6. Seed `.docs-gates.json` with `audit_max = 642` (ratchet pin, never raise) — done — seeded this session; the count re-verified after the §f markers below landed <!-- fresh:skip: the pin lives in .docs-gates.json, which is not a living doc the token bar can read -->
 7. AGENTS.md slim-down 391 → ≤220 lines, WITH `docs-gates freshness . --pre-flight` before writing; move release runbook + verification discipline detail into `docs/RELEASE.md` / `docs/VERIFICATION.md`.
 8. Refresh README.md content (2928h stale; v0.6.0 positioning, current bench numbers).
 9. Start the 642-item audit-all drain, oldest-report-first, in bounded batches (inline verdicts or TODO_LIST/ROADMAP rows), ratcheting audit_max down.
@@ -147,7 +147,7 @@
 13. Re-check the `syn` 3 / `windows-sys` 0.101 duplicate pairs after the next serde_derive/rustix/generator releases and retire the deny.toml skips when they collapse <!-- fresh:skip: conditional future re-check; the decision and revisit trigger are documented in deny.toml's skip comments -->
 
 **CI / supply-chain (P1–P2)**
-14. Pin the exact jscpd version in CI (TODO_LIST row) **→ routed to TODO_LIST.md** (Testing & code quality)
+14. Pin the exact jscpd version in CI (TODO_LIST row) **→ routed to TODO_LIST.md** ("Pin the jscpd version in CI")
 15. Tighten the jscpd threshold 2% → 1.5% (TODO_LIST row).
 16. Add `cargo bench --no-run` compile gate to CI (TODO_LIST row).
 17. HashMap-key tests for `FlushPolicy` + `DurabilityPolicy` (TODO_LIST row).
