@@ -95,7 +95,7 @@ The previous session's self-review (`docs/status/2026-07-23_17-08_...`) identifi
 4. **Decide whether to cut a release.** All book-insights work is `[Unreleased]`. Is this a v0.5.4 (docs + tests only, no API change)?
 5. **If releasing: draft GitHub release notes BEFORE tagging** (rule: never leave a tag-without-release window)
 6. **If releasing: verify `gh run list` is green on the exact commit to be tagged**
-7. **If releasing: run `scripts/check-msrv.sh` to verify MSRV consistency**
+7. **If releasing: run `scripts/check-msrv.sh` to verify MSRV consistency** — done — the `msrv-consistency` CI job runs it on every push, making the manual step redundant
 
 ### Test quality
 
