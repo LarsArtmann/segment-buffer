@@ -19,8 +19,10 @@
     clippy::nursery
 )]
 
+use criterion::BenchmarkGroup;
 use segment_buffer::{SegmentBuffer, SegmentConfig};
 use serde::{Deserialize, Serialize};
+use std::hint::black_box;
 
 /// Canonical benchmark item: a small serializable record.
 #[derive(Serialize, Deserialize, Clone)]
@@ -84,6 +86,43 @@ pub fn open_buffer(flush_at_batch: usize) -> (SegmentBuffer<Item>, tempfile::Tem
     let tmp = tempfile::tempdir().unwrap();
     let buf = SegmentBuffer::<Item>::open(tmp.path(), config(flush_at_batch)).unwrap();
     (buf, tmp)
+}
+
+/// Open a buffer holding `n` items in memory (never flushed), the shared
+/// read-only state for the read-variant benches.
+#[allow(dead_code)] // only the read benches use this; other binaries see it as dead
+#[must_use]
+pub fn open_populated(n: usize) -> (SegmentBuffer<Item>, tempfile::TempDir) {
+    let (buf, tmp) = open_buffer(usize::MAX);
+    for i in 0..n as u64 {
+        buf.append(item(i)).unwrap();
+    }
+    (buf, tmp)
+}
+
+/// Bench the two borrow-vs-clone read variants over the shared buffer.
+///
+/// `bench_read_vs_for_each` and `bench_iter_from` measure `read_from` and
+/// `for_each_from` on an identical in-memory buffer; the former stops there,
+/// the latter adds `iter_from` as a third variant.
+pub fn bench_read_variants<W: criterion::Measurement>(
+    group: &mut BenchmarkGroup<'_, W>,
+    n: usize,
+    buf: &SegmentBuffer<Item>,
+) {
+    group.bench_function(format!("read_from/{n}"), |b| {
+        b.iter(|| {
+            let items = buf.read_from(0, n).unwrap();
+            black_box(items.len());
+        });
+    });
+
+    group.bench_function(format!("for_each_from/{n}"), |b| {
+        b.iter(|| {
+            let count = buf.for_each_from(0, n, |_, _| {}).unwrap();
+            black_box(count);
+        });
+    });
 }
 
 /// Open a buffer and pre-populate it with `n_segments` segment files on disk,
