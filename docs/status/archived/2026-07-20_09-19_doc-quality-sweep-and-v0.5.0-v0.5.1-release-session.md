@@ -226,7 +226,7 @@ All three still said "Durable bounded queue" after v0.5.0 shipped. The release w
 
 41. **`docs/perf/2026-07-19_v0.4.1_stress_throughput.md` filename** — contains 2026-07-20 data (the 2.29M correction); flagged before but not renamed. Renaming is non-destructive but breaks any inbound links.
 42. **`docs/status/2026-07-20_06-49_*` status report** — should be annotated now that v0.5.0 shipped (it says "pending release tag"). Update-old-docs territory.
-43. **`docs/status/2026-07-20_06-49_*`** also says "Cargo.toml still 0.4.2" — now false.~~
+43. ~~**`docs/status/2026-07-20_06-49_*`** also says "Cargo.toml still 0.4.2" — now false.~~ done — the stale reference now points at docs/status/archived/ (repointed 2026-12-11)
 44. **`ROADMAP.md` §5 observability** — still references the old stress number; the correction was applied to the `v0.4.1 added` line but not to §5's prose.
 45. **`FEATURES.md` "Loom concurrency verification" row** — says "9 tests"; verify this is still accurate after any new tests land.
 46. **`docs/PERFORMANCE.md`** — add a note that `Throughput` mode's perf advantage is measured by `bench_durability_policy`, with the link.
