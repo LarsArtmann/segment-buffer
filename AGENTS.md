@@ -160,6 +160,20 @@ invariant and uses `try_from`/`saturating_*` instead of `as`/unchecked math.
   `generator 0.8.11`, `proptest 1.11.0` (newer releases require rustc
   beyond 1.86; `cargo update` re-breaks this — re-pin with `--precise`).
 
+## Scope discipline
+
+- **No background flush worker** — decoupling is a caller-owned
+  `FlushPolicy::Manual` + timer thread (`examples/background_flush.rs`);
+  a library worker would add a hidden thread, worsen error propagation,
+  and duplicate what callers already do. Design rationale:
+  `docs/planning/2026-07-21_08-26_flush-worker-and-tier-0-levers.md`.
+- **Backpressure is metrics, not policy** — `store_pressure()` /
+  `is_overloaded()` only; the drop/sample/block decision is upstream
+  (`examples/backpressure.rs`).
+- **Cloud-sync extraction stays upstream** — a future extracted sync crate
+  would consume this one, never merge with it; do not use "it will be
+  extracted someday" to pull cursors/retry/HTTP into this crate.
+
 ## Releases
 
 Full runbook: **[docs/RELEASE.md](docs/RELEASE.md)**. Quirks that bit us:
