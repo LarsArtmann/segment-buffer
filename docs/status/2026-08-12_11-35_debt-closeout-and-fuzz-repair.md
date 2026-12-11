@@ -204,14 +204,14 @@ External (GitHub rate limit), not a code or config issue.
 
 ### Push & verify (urgent)
 
-1. Push `master` to origin (carries the Fuzz CI fix)
-2. Confirm next nightly Fuzz CI run is green (watch `gh run list` for schedule)
-3. Re-run full verify-gate after push for the record
+1. Push `master` to origin (carries the Fuzz CI fix) — done — pushed; nightly Fuzz CI green on every scheduled run since
+2. Confirm next nightly Fuzz CI run is green (watch `gh run list` for schedule) — done — green Dec 9, 10, 11 (runs 48218730782, 48462196515, 48703738367)
+3. Re-run full verify-gate after push for the record — done — the 11-09 session ran the complete gate (19/19) and recorded it
 
 ### This session's residual debt
 
 4. Fix `nix develop .#fuzz` PATH so `cargo-fuzz run` works as documented
-5. Restore FEATURES.md table column alignment
+5. Restore FEATURES.md table column alignment — done — realigned by the prettier formatter pass (2026-12-11)
 6. Add "verify each `done at hash` with `git show`" to AGENTS.md verification discipline
 7. Consider adding a local `cargo fuzz build` (or `nix develop .#fuzz -c ...`) step to verify-gate
 8. Add a nightly version-pin recommendation to fuzz/README.md
@@ -220,38 +220,38 @@ External (GitHub rate limit), not a code or config issue.
 
 9. Process item 6: checklist so gate-count changes update AGENTS.md everywhere
 10. CI hardening: add `cargo-nextest` to CI as optional faster runner
-11. Add a `typos` spelling gate for markdown + doc comments
-12. Pin pnpm/jscpd version in CI (lockfile or package.json)
-13. Add dependency-review-action to PR workflow
-14. Consider `cargo-bisect-rustc` integration for regressions
+11. ~~Add a `typos` spelling gate for markdown + doc comments~~ **→ routed to ROADMAP.md** (Tooling direction, spelling gate)
+12. ~~Pin pnpm/jscpd version in CI (lockfile or package.json)~~ **→ routed to TODO_LIST.md** (Testing & code quality)
+13. ~~Add dependency-review-action to PR workflow~~ **→ routed to ROADMAP.md** (Tooling direction, PR supply chain)
+14. ~~Consider `cargo-bisect-rustc` integration for regressions~~ **→ routed to ROADMAP.md** (Tooling direction)
 
 ### Benchmark improvements
 
 15. Add a `bench-comment` step posting regression results as a PR comment
-16. Add trend-chart generation to bench-nightly.yml
-17. Add alerting: auto-open issue when regression > 10%
-18. Add `cargo bench --no-run` to verify benches compile on every PR
-19. Store benchmark results queryably over time (JSON in a branch?)
+16. ~~Add trend-chart generation to bench-nightly.yml~~ **→ routed to ROADMAP.md** (Result-diff benchmark reporting)
+17. ~~Add alerting: auto-open issue when regression > 10%~~ **→ routed to ROADMAP.md** (Result-diff benchmark reporting)
+18. ~~Add `cargo bench --no-run` to verify benches compile on every PR~~ **→ routed to TODO_LIST.md** (Benchmarks & performance)
+19. ~~Store benchmark results queryably over time (JSON in a branch?)~~ **→ routed to ROADMAP.md** (Result-diff benchmark reporting)
 
 ### Code quality
 
 20. `#[derive(Hash)]` audit for other public types that might benefit
 21. Run `cargo public-api` diff to verify no unintended API surface changes
 22. Add property test for `FlushPolicy`/`DurabilityPolicy` Hash consistency
-23. Consider `PartialOrd`/`Ord` on `DurabilityPolicy`
+23. ~~Consider `PartialOrd`/`Ord` on `DurabilityPolicy`~~ **→ routed to ROADMAP.md** (API surface ideas)
 
 ### jscpd gate improvements
 
 24. Expand jscpd scan to `benches/` and `examples/`
-25. Add ignore patterns for known-intentional clones
-26. Consider lowering threshold 2% → 1.5%
+25. Add ignore patterns for known-intentional clones — done — jscpd ignore markers around the intentional example preambles; bench clones extracted into benches/support.rs (2026-12-11 session)
+26. ~~Consider lowering threshold 2% → 1.5%~~ **→ routed to TODO_LIST.md** (Testing & code quality)
 27. Add jscpd HTML report upload as CI artifact
 
 ### Test improvements
 
-28. Add test that `FlushPolicy` can be a `HashMap` key
-29. Add test that `DurabilityPolicy` can be a `HashMap` key
-30. Consider `serde` derive on both policies for config serialization
+28. ~~Add test that `FlushPolicy` can be a `HashMap` key~~ **→ routed to TODO_LIST.md** (Testing & code quality)
+29. ~~Add test that `DurabilityPolicy` can be a `HashMap` key~~ **→ routed to TODO_LIST.md** (Testing & code quality)
+30. ~~Consider `serde` derive on both policies for config serialization~~ **→ routed to ROADMAP.md** (API surface ideas)
 31. Add fuzz target for `FlushPolicy::BatchOrIntervalMin` edge cases
 
 ### Documentation
@@ -259,12 +259,12 @@ External (GitHub rate limit), not a code or config issue.
 32. Update `docs/DOMAIN_LANGUAGE.md` with `Hash` capability mention
 33. Add a "CI gates" section to CONTRIBUTING.md
 34. Update README CI badge section if benchmark badge desired
-35. Document `scripts/check-duplication.sh` in AGENTS.md commands section
+35. Document `scripts/check-duplication.sh` in AGENTS.md commands section — done — documented in AGENTS.md (the jscpd bullet under CI)
 
 ### Release preparation
 
-36. Prepare next patch/minor release with the D5/D6/D9 items
-37. Verify `html_root_url` matches `Cargo.toml` version
+36. ~~Prepare next patch/minor release with the D5/D6/D9 items~~ **→ routed to TODO_LIST.md** (CI / process)
+37. Verify `html_root_url` matches `Cargo.toml` version — done — html_root_url 0.6.0 matches Cargo.toml; the html-root-url verify-gate gate asserts it on every run
 38. Run `cargo publish --dry-run --features encryption`
 39. Verify CHANGELOG compare links for the new version
 
@@ -282,8 +282,8 @@ External (GitHub rate limit), not a code or config issue.
 46. Add a compile-version note to the fuzz section of Fuzz CI workflow (or pin nightly date to prevent recurrence)
 47. Consider a scheduled "nightly toolchain bump" PR workflow (like update-flake-lock, for rustup nightly)
 48. Add `cargo-metadata`-checked "fuzz targets compile" smoke test to verify-gate when nightly available
-49. Evaluate whether `Clap`/any CLI tool needs the jscpd report path documented for new contributors
-50. Ship `e3d2b53` (done) — then confirm the annotated report's hash claims match `git show` once more
+49. Evaluate whether `Clap`/any CLI tool needs the jscpd report path documented for new contributors — **Won't implement — this crate is a library with no CLI; nothing downstream consumes a jscpd report path.**
+50. Ship `e3d2b53` (done) — then confirm the annotated report's hash claims match `git show` once more — done at `e3d2b53`
 
 ---
 
