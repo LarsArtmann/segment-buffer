@@ -696,8 +696,9 @@ hot path.
 - **`flush()` now recycles the `unflushed` Vec capacity across flushes.**
   Previously `std::mem::take` left the field at zero capacity, forcing the
   next batch's `append()` calls through ~log2(N) reallocs. The new path
-  `reserve`s the previous batch's capacity inside the same lock scope as the
-  take — one upfront allocation replaces incremental growth. No public API
+  reserves the previous batch's capacity (via `Vec::reserve`) inside the
+  same lock scope as the take — one upfront allocation replaces incremental
+  growth. No public API
   change, no new lock acquisition, no change to the concurrency contract.
   Covered by a new unit test `flush_preserves_unflushed_capacity_for_next_batch`.
 
