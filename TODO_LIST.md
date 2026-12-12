@@ -23,12 +23,13 @@ Status legend: `[ ]` pending · `[~]` in progress.
 
 - `[ ]` **Make `cargo update` MSRV-aware (`resolver = "3"`).** An empty
   `[workspace]` table with `resolver = "3"` in Cargo.toml makes dependency
-  sweeps prefer versions compatible with `rust-version = "1.86"`, so a
+  sweeps prefer versions compatible with `rust-version = "1.87"`, so a
   BuildFlow `cargo-update` run stops re-breaking the nix MSRV build (the
-  2026-12-11 break needed four manual `--precise` re-pins). Verify with a
-  deliberate `cargo update` + `nix flake check` that the four pins
-  (`aes 0.9.2`, `ctutils 0.4.2`, `generator 0.8.11`, `proptest 1.11.0`)
-  survive.
+  2026-12-11 morning break needed manual `--precise` re-pins, and the same
+  evening a full `buildflow --fix` re-run re-broke `aes`/`generator`/`proptest`
+  live — nix's vendor check rejected them under rustc 1.87). Verify with a
+  deliberate `cargo update` + `nix flake check` that the pins
+  (`aes 0.9.2`, `generator 0.8.11`, `proptest 1.11.0`) survive.
   Source: the 2026-12-11 buildflow sweep (nix-build failure root cause).
 
 - `[x]` **`Hash` for `FlushPolicy` + `DurabilityPolicy`.** Both are `Copy`
