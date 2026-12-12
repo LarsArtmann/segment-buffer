@@ -140,13 +140,17 @@ Status legend: `[ ]` pending · `[~]` in progress.
 
 - `[ ]` **Refresh the deployed docs-gates binary (flake update + rebuild).**
   The system PATH docs-gates is 36c8a7c; GitHub main is 8357a8f, which
-  carries the exact-route matcher fix (route_resolve.go). The stale binary
-  reports freshness/audit-all reds on segment-buffer that the current
-  matcher resolves — all ten gates green with a HEAD build on 2026-12-12.
-  SystemNix's flake.lock pins docs-gates nodes at older revs, so this needs
-  `nix flake update docs-gates` in SystemNix plus a system rebuild.
-  Source: the 2026-12-12 audit-all drain session (scratch-test reproduction
-  proved the stale binary is the only red source).
+  carries the exact-route matcher fix (route_resolve.go). Post-drain
+  (2026-12-13) even the stale binary reads green on this repo (audit-all
+  605 ≤ 631, freshness FRESH), so this is no longer a greenness blocker —
+  it is a correctness gap: the stale matcher still judges routes by token
+  quorum (its pool count diverges, 605 vs 614) and future reports'
+  exact-route arrows will false-red under it. SystemNix's flake.lock pins
+  docs-gates nodes at older revs, so this needs `nix flake update
+  docs-gates` in SystemNix plus a system rebuild.
+  Source: the 2026-12-12 audit-all drain session (scratch-test
+  reproduction isolated the stale binary; post-drain re-measure corrected
+  the urgency).
 
 - `[ ]` **Re-lock flake inputs deliberately.** `flake.lock` re-locked itself
   (nixpkgs + rust-overlay input bumps landed as an unpushed daemon commit on
