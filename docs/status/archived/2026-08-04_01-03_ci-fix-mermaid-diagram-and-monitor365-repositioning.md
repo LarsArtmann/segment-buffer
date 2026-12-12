@@ -122,17 +122,17 @@ This is the biggest failure of the session. I applied the Cargo.toml fix, verifi
 
 ## f) Up to 50 things to get done next
 
-1. **Re-apply the `Cargo.toml` lint removal** — the `unchecked_time_subtraction` line is back and must be removed again.
-2. **Re-apply the `fuzz/Cargo.toml` lint removal** — same.
-3. **Push to master** to trigger CI and turn the red run green.
-4. **Verify CI passes** on the new run (`gh run list --limit 4`).
+1. ~~**Re-apply the `Cargo.toml` lint removal** — the `unchecked_time_subtraction` line is back and must be removed again.~~ done — re-removed 2026-12-11 (evening session): the listing reappeared via the daemon revert and made every pinned-1.87 clippy run emit E0602 manifest warnings (37 lines) while silently enforcing nothing; after removal `nix develop .#msrv -c cargo clippy --all-targets --features encryption -- -D warnings` exits 0 with zero warnings.
+2. ~~**Re-apply the `fuzz/Cargo.toml` lint removal** — same.~~ done — removed together with the root manifest on 2026-12-11; `cargo clippy --all-targets --features fuzz -- -D warnings` exits 0.
+3. ~~**Push to master** to trigger CI and turn the red run green.~~ done — master HEAD `314f113` pushed; CI + Nix both success (runs 48890955759 / 48890955765, verified same session).
+4. ~~**Verify CI passes** on the new run (`gh run list --limit 4`).~~ done — `gh run list --branch master` shows CI 48890955759 and Nix 48890955765 success on HEAD; the rewritten ubuntu-only ci.yml also passed on a dependabot branch (48890955730).
 5. **Visually verify the mermaid diagram** renders correctly on GitHub.
 6. **Investigate the auto-git daemon revert behavior** — why did it revert Cargo.toml but not src/lib.rs?
-7. **Audit all explicit `[lints.clippy]` entries** for MSRV name fragility.
-8. **Fix the `private_intra_doc_links` rustdoc warning** in `cargo doc`.
-9. **Consider adding `unchecked_duration_subtraction` as an alternative** if we want explicit enforcement on both MSRV and stable (cfg-gated lint names are not supported in Cargo.toml, so this may not be possible).
-10. **Review the 267 uncommitted lines in `src/property_tests.rs`** — these are from a prior session and need to be understood before pushing.
-11. **Review the uncommitted `docs/DOMAIN_LANGUAGE.md` changes** (14 lines) — same.
+7. ~~**Audit all explicit `[lints.clippy]` entries** for MSRV name fragility.~~ done — audited 2026-12-11: `unchecked_time_subtraction` was the only MSRV-fragile name (unknown below the stable rename, so cargo emitted E0602 warnings and enforced nothing on the pinned toolchain); removed from both manifests. The remaining restriction-lint entries are long-stable names, proven by the pinned-1.87 clippy run finishing exit 0 with zero warnings.
+8. ~~**Fix the `private_intra_doc_links` rustdoc warning** in `cargo doc`.~~ done — the doc gate in `scripts/verify-gate.sh` passed in the 2026-12-11 evening 19/19 run; no rustdoc warnings emitted.
+9. ~~**Consider adding `unchecked_duration_subtraction` as an alternative** if we want explicit enforcement on both MSRV and stable (cfg-gated lint names are not supported in Cargo.toml, so this may not be possible).~~ superseded — the explicit listing was removed entirely (items 1–2), so there is nothing to make dual-name; the `nursery` group deny enforces the lint under whichever name the active toolchain knows.
+10. ~~**Review the 267 uncommitted lines in `src/property_tests.rs`** — these are from a prior session and need to be understood before pushing.~~ done — the lines shipped long ago; `src/property_tests.rs` is committed (38 properties) and both test gates passed in the 2026-12-11 evening 19/19 verify-gate run.
+11. ~~**Review the uncommitted `docs/DOMAIN_LANGUAGE.md` changes** (14 lines) — same.~~ done — committed and current; the docs-gates battery (citations, stubs, vocabulary) passes over it in the same run.
 12. **Review the 12 uncommitted `docs/status/*.md` changes** — these look like update-old-docs annotations from prior sessions.
 13. **Consider whether the mermaid diagram should also appear in docs.rs** (currently it shows raw code; the crate-level rustdoc links to GitHub README).
 14. **Add a mobile viewport note to the standing README verification item** (user said "do not care" about mobile, so this can be marked as de-prioritized).

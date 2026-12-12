@@ -72,9 +72,12 @@ This crate uses a **strict Clippy lint strategy** inspired by
 lints (`as_conversions`, `arithmetic_side_effects`, `unwrap_used`,
 `expect_used`, `indexing_slicing`, `string_slice`, `panic_in_result_fn`,
 `panic`, `exit`, `todo`, `unimplemented`,
-`unreachable`) across **all** targets. (`unchecked_time_subtraction`
-is a `pedantic`-group lint already denied via the group; it is also
-listed explicitly in `Cargo.toml` for clarity.)
+`unreachable`) across **all** targets. Do not list MSRV-fragile lint names
+explicitly: a name the pinned toolchain's clippy does not know makes cargo
+emit E0602 manifest warnings on every build and silently enforce nothing
+(the `unchecked_time_subtraction` listing caused exactly this on 1.87 and
+was removed 2026-12-11; the `nursery` group covers it under whichever name
+the active toolchain knows).
 
 **Library code** (`src/lib.rs`, `src/segment.rs`, `src/cipher.rs`,
 `src/store.rs`, `src/error.rs`) is fully clippy-clean under the entire
