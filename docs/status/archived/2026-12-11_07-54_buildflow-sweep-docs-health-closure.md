@@ -116,7 +116,7 @@
 
 ## e) WHAT WE SHOULD IMPROVE
 
-1. **Make `cargo update` MSRV-aware** (`resolver = "3"` + the existing `rust-version = "1.86"`), so BuildFlow's `cargo-update` repair stops pinning past-MSRV versions into Cargo.lock. This is the root-cause fix for the class of failure that produced today's hard nix-build break; today's manual `--precise` pins will rot on the next update run.
+1. ~~**Make `cargo update` MSRV-aware** (`resolver = "3"` + the existing `rust-version`), so BuildFlow's `cargo-update` repair stops pinning past-MSRV versions into Cargo.lock. This is the root-cause fix for the class of failure that produced today's hard nix-build break; today's manual `--precise` pins will rot on the next update run.~~ done — prediction verified live the same evening: a full `buildflow --fix` re-run re-broke `aes`/`generator`/`proptest` (nix vendor check rejected them under rustc 1.87) and the locks had to be restored; adoption is owned by **→ routed to TODO_LIST.md** ("Make `cargo update` MSRV-aware (`resolver = \"3\"`)")
 2. **Seed the audit_max ratchet** in `.docs-gates.json` (never raise, drain down) so audit-all is a tracked debt, not a permanent red.
 3. **Run `docs-gates run .` inside verify-gate.sh** (or the pre-commit gate) so corpus rot is caught at commit time locally, not only by BuildFlow's step.
 4. **Add cue-vet to CI** (it currently only runs via local buildflow; the fleet policy is enforced nowhere on push for this repo).
