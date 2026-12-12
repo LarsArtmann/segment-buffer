@@ -96,6 +96,32 @@ Status legend: `[ ]` pending · `[~]` in progress.
   tradeoffs belong in the BuildFlow docs, not per-repo workarounds.
   Source: buildflow failure-triage reference, hit during the 2026-12-11 sweep.
 
+- `[ ]` **Gate clippy on the pinned MSRV toolchain.** The
+  `unchecked_time_subtraction` listing sat in both manifests for months
+  because no gate runs clippy on the pinned toolchain: cargo treats unknown
+  lint names in `[lints.clippy]` as manifest-level warnings (37 lines per
+  build, E0602) that stable-toolchain gates cannot see, and enforces nothing.
+  Add a verify-gate gate + CI step running `nix develop .#msrv -c cargo
+  clippy --all-targets --features encryption -- -D warnings` and assert
+  zero warnings, not just exit 0.
+  Source: the 2026-12-12 lint-landmine removal (status report §a).
+
+- `[ ]` **Triage the open dependabot PRs.** PR-32 (zstd 0.13→0.14 major,
+  compiles + full CI green on the branch, blocked only by the stale root
+  `Cargo.lock` its diff omits) and PR-30 (parking_lot 0.12→0.13 major, same
+  shape) need an owner merge/close decision; the pin-conflicting minor PRs
+  (proptest 1.12, rand, thiserror, aes-gcm) need closing or conflict-rebase
+  outcomes. Majors change dependency behavior; the refresh is
+  `cargo update -p <crate>` on the branch.
+  Source: the 2026-12-12 publish-dry-run investigation (status report §a).
+
+- `[ ]` **Run `cargo supply-chain publishers` once the install is
+  approved.** Blocked on yolo-mode approval of
+  `cargo install cargo-supply-chain --locked`; the lockfile changed again
+  on 2026-12-12 (lint-table removal re-validated it), so the
+  AGENTS.md-mandated sweep after lockfile changes is due once unblocked.
+  Source: 2026-12-11/12 verification sessions.
+
 ---
 
 ## See also
