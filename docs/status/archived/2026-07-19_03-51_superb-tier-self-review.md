@@ -91,18 +91,18 @@ The three superb-tier changes landed green: 8-byte `SBF1` envelope with legacy a
 3. **Bump version to 0.2.0.** Typed errors are breaking.
 4. **Run the fuzz crate.** At least 60 seconds each. Fix anything that crashes.
 5. **Fix the fuzz_recovery parser.** Replace the dead-code `split` loop with a clean strategy.
-6. **Vary the proptest key.** Use `any::<[u8; 32]>()` not a fixed key.
-7. **Update AGENTS.md diagram** to show the envelope step.
-8. **Run criterion benches before/after envelope** and record the delta.
+6. ~~**Vary the proptest key.** Use `any::<[u8; 32]>()` not a fixed key.~~ — done — `src/property_tests.rs` generates `key in any::<[u8; 32]>()` in the encryption property tests.
+7. ~~**Update AGENTS.md diagram** to show the envelope step.~~ — done — the AGENTS.md architecture section names the envelope layer explicitly ("PURE format: envelope, filenames, encode/decode, no I/O") and docs/DOMAIN_LANGUAGE.md carries the 8-byte byte-layout table.
+8. ~~**Run criterion benches before/after envelope** and record the delta.~~ — done — docs/perf/2026-07-19_v0.1.0-vs-v0.2.0.md records the v0.1.0 vs v0.2.0 bench table with the envelope write-path delta (+32% to +65% at small batch sizes).
 
 ### Trust & provability
 
-9. **Loom test** for `append`/`flush`/`delete_acked` concurrency invariant.
+9. ~~**Loom test** for `append`/`flush`/`delete_acked` concurrency invariant.~~ — done — `tests/loom.rs` runs 14 tests including `two_writers_concurrent_append_never_loses_items` and `delete_acked_during_append_never_loses_head`; the `delete_acked` clamp is loom-proven across every two-thread schedule.
 10. **doc-test on error matching** — show `match err { SegmentError::Cipher { path, .. } => … }`.
 11. **`CipherError::source()`** chaining back to the underlying AEAD error.
 12. **Make `CipherError` opaque** with constructors.
-13. **`#[non_exhaustive]` on `CipherError`.**
-14. **Golden/snapshot tests for error `Display`** — lock in the format.
+13. ~~**`#[non_exhaustive]` on `CipherError`.**~~ — superseded — `CipherError` shipped with private fields instead (src/cipher.rs), which already makes context additions non-breaking, making `#[non_exhaustive]` redundant.
+14. ~~**Golden/snapshot tests for error `Display`** — lock in the format.~~ — done — `src/tests.rs` carries the "Display snapshot tests — lock the format strings" block plus the no-leak assertion for cipher internals.
 15. **proptest CI timeout** (`PROPTEST_CASES=256` in `.github/workflows/ci.yml`).
 16. **Nix fuzz app** (`apps.fuzz`) for reproducible fuzzing.
 17. **Fuzz target: envelope edge cases** — 7-byte, 8-byte, 9-byte files; magic at offset 0/1/2.
@@ -113,26 +113,26 @@ The three superb-tier changes landed green: 8-byte `SBF1` envelope with legacy a
 ### API excellence
 
 21. **`SegmentRange::new(start, end)` constructor** with `start <= end` invariant.
-22. **`SegmentConfig::builder()`** with defaults.
+22. ~~**`SegmentConfig::builder()`** with defaults.~~ — done — `SegmentConfig::builder()` and `SegmentConfigBuilder` ship in src/lib.rs, doctested (`build()`, `cipher()`, `recommended_cipher()`).
 23. **`flush_interval: Duration`** instead of `flush_interval_secs: u64`.
 24. **`#[must_use]` on `append`, `latest_sequence`, `pending_count`, `store_pressure`.**
 25. **`for_each_from(start, limit, F)`** lending iterator (zero-clone reads).
 26. **`stats()` accessor** — segment count, disk bytes, pending in one lock.
-27. **`RecoveryReport`** returned from `open()`.
+27. ~~**`RecoveryReport`** returned from `open()`.~~ — done — `open_with_report` returns the `RecoveryReport` post-open summary (src/lib.rs, doctested).
 28. **`len()` / `is_empty()`** standard methods.
-29. **`SegmentCipher` → consider `SegmentAead`** rename (it's specifically AEAD).
+29. ~~**`SegmentCipher` → consider `SegmentAead`** rename (it's specifically AEAD).~~ — decided — keep `SegmentCipher`: the trait is shipped public API and a rename is a breaking change; the bring-your-own-AEAD contract is documented in docs/CIPHERS.md.
 30. **Typed `SegmentError::Io`** — currently bare `#[from] io::Error` drops path context.
 
 ### Format & storage
 
 31. **Per-segment Blake3 checksum** in the reserved envelope bytes (bit-rot detection).
-32. **Envelope v2 design doc** — sketch the migration path for when v2 lands.
+32. ~~**Envelope v2 design doc** — sketch the migration path for when v2 lands.~~ — done — docs/planning/2026-07-20_05-50_envelope-v2-design-and-v0.6-deferrals.md is the design and deferral record (cross-linked from TODO_LIST.md).
 33. **Compression-algorithm negotiation** via reserved byte (zstd, lz4, none).
 34. **Metadata block** in envelope (item count, byte count, schema hash).
 35. **`SegmentStore` trait** abstraction (local FS, S3, in-memory) — defer until second impl exists.
 36. **Async I/O feature** (tokio) — preserve "mutex never held across I/O" invariant.
 37. **ChaCha20-Poly1305 cipher** under a feature flag.
-38. **XChaCha20-Poly1305** for extended nonces.
+38. ~~**XChaCha20-Poly1305** for extended nonces.~~ — done — `XChaCha20Poly1305Cipher` (24-byte nonce) ships behind the encryption feature and is what `recommended_cipher(key)` installs (docs/DOMAIN_LANGUAGE.md).
 
 ### Observability & ops
 
@@ -147,7 +147,7 @@ The three superb-tier changes landed green: 8-byte `SBF1` envelope with legacy a
 47. **MSRV pin in flake** (Rust 1.85 overlay) for hermetic MSRV verification.
 48. **macOS flake verification** (`aarch64-darwin`, `x86_64-darwin`).
 49. **`#[doc = include_str!("../README.md")]`** on crate root for docs.rs.
-50. **Doc-tests for every public method** (currently 2).
+50. ~~**Doc-tests for every public method** (currently 2).~~ — done — every public method carries a doctest; the suite runs 39 doctests under `--features encryption` (verified 2026-12-12).
 
 ---
 

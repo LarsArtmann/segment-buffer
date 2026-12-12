@@ -95,7 +95,7 @@ Real correctness bug fixed, module split landed, missing docs created, reproduci
 3. Produce `docs/proposals/<ts>_nix-flake-migration.html` per skill spec.
 4. Produce the `full-code-review` HTML report per skill spec.
 5. Print the inline `docs-health` Health Report (score table + findings by severity) to the conversation.
-6. Add dedicated `docs/architecture/` Mermaid/D2 diagram files (not just inline ASCII).
+6. ~~Add dedicated `docs/architecture/` Mermaid/D2 diagram files (not just inline ASCII).~~ — not-do — never picked up; the maintained diagrams stayed inline in docs/DOMAIN_LANGUAGE.md and the fleet's architecture skills render diagrams on demand instead of committing a static tree.
 
 ### Deeper review passes (close the gap from §b)
 
@@ -105,7 +105,7 @@ Real correctness bug fixed, module split landed, missing docs created, reproduci
 10. **Performance audit:** `read_from` clones every event — quantify with a bench, consider lending/callback API.
 11. **`Sync`/`Send` static assertions** as a compile-time test.
 12. **`#[must_use]` on `append`, `latest_sequence`, `pending_count`, `store_pressure`.**
-13. **`#[track_caller]`** on panicking paths (none today, but defensive).
+13. ~~**`#[track_caller]`** on panicking paths (none today, but defensive).~~ — moot — the panic-free-API decision (ROADMAP.md § Non-goals, resolved 2026-08-04) removed the panicking paths this item hedged against; library code is zero-panic today.
 
 ### Correctness & testing
 
@@ -114,13 +114,13 @@ Real correctness bug fixed, module split landed, missing docs created, reproduci
 16. **Loom test** for the `append`/`flush`/`delete_acked` concurrency — the existing test only proves the race doesn't trigger under one schedule.
 17. **macOS flake verification** (`aarch64-darwin`, `x86_64-darwin`).
 18. **MSRV pin in flake** — currently uses nixpkgs stable (1.96); add a 1.85 toolchain overlay to actually verify the MSRV claim hermetically.
-19. **Add an MSRV-aware CI job using Nix.**
+19. ~~**Add an MSRV-aware CI job using Nix.**~~ — done — the CI `msrv` job verifies MSRV on the pinned toolchain and `msrv-consistency` runs `scripts/check-msrv.sh` (`.github/workflows/ci.yml`); the nix `msrv` devShell (`flake.nix`) is the MSRV-aware nix leg.
 20. **Per-segment Blake3 checksum** for bit-rot detection distinct from cipher auth failure (ROADMAP).
 21. **`RecoveryReport` struct** returned from `open()` (ROADMAP) — segments found, bytes, head/next seq.
 22. **`Stats`/`snapshot()` accessor** — segment count, total disk bytes, pending count, in one lock acquisition.
 23. **Test for `delete_acked` + concurrent `flush`** — verify a segment created mid-loop is caught by the next call.
 24. **Test for `read_from` across a segment + pending boundary** with seq gaps.
-25. **Bench: encryption overhead** (encrypted vs plaintext append/read).
+25. ~~**Bench: encryption overhead** (encrypted vs plaintext append/read).~~ — done — `benches/bench_cipher.rs` benches the no-cipher baseline vs AES-256-GCM vs XChaCha20-Poly1305 through the full `flush()` encode pipeline (`cargo bench --bench bench_cipher --features encryption`).
 26. **Bench: recovery from corrupted segments** (graceful vs panicky).
 
 ### Code quality
@@ -129,11 +129,11 @@ Real correctness bug fixed, module split landed, missing docs created, reproduci
 28. **Structured logging consistency:** every `tracing` event should have `path`, `seq`, `bytes` fields where relevant.
 29. **Refactor `recover()`** to collect segments + bytes without holding the lock, then take the lock once to commit.
 30. **Refactor `flush()`** to not re-acquire the lock just to bump one u64 — use an `AtomicU64` for `approx_disk_bytes`.
-31. **Consider `RwLock` for read-heavy workloads** (`read_from` is read-only; `append`/`flush`/`delete_acked` write).
+31. ~~**Consider `RwLock` for read-heavy workloads** (`read_from` is read-only; `append`/`flush`/`delete_acked` write).~~ — decided — the single-mutex design is the loom-proven invariant (AGENTS.md "Critical concurrency invariants"; `tests/loom.rs`): `read_from` snapshots the in-memory tail under the lock and decodes outside it, so an RwLock buys no additional concurrency and would break the documented invariant story.
 32. **Deduplicate `examples/`** — shared `support.rs`-style module for the `SegmentConfig { … }` + `main()` boilerplate.
 33. **Copywriting pass on `Cargo.toml` description** and CHANGELOG prose.
 34. **Add `#[doc = include_str!("../README.md")]`** on the crate root for the docs.rs landing page.
-35. **More doc-tests** (currently 2) — at least one per public method.
+35. ~~**More doc-tests** (currently 2) — at least one per public method.~~ — done — every public method carries a doctest; the suite runs 39 doctests under `--features encryption` (verified 2026-12-12).
 36. **Document the semver/stability policy** in CONTRIBUTING or a dedicated `docs/policies.md`.
 37. **Magic-byte / version prefix** on segment files for future format migration (currently filename-only; no way to evolve the byte format safely).
 38. **`FlushPolicy` enum** (Batch / Interval / Manual) to replace the two `SegmentConfig` fields.
@@ -148,7 +148,7 @@ Real correctness bug fixed, module split landed, missing docs created, reproduci
 47. **Crash-recovery example** — a runnable `examples/crash_recovery.rs` showing the durability contract.
 48. **MPMC example** — a runnable `examples/mpmc.rs` showing multiple writers + readers.
 49. **Add a Nix CI job** (`.github/workflows/nix.yml`) mirroring `nix flake check`.
-50. **Profile-guided optimization of the hot path** (`append` → `flush` → `write_segment`); the criterion benches exist but have not been profiled.
+50. ~~**Profile-guided optimization of the hot path** (`append` → `flush` → `write_segment`); the criterion benches exist but have not been profiled.~~ — superseded — the hot path has since been profiled and recorded (docs/perf/2026-07-20_hot-path-flamegraph.md, plus the scaling sweep and percentile baseline in docs/perf/); compiler-PGO itself stayed unrequested.
 
 ---
 
