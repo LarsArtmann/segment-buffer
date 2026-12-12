@@ -30,6 +30,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Removed the MSRV-fragile `unchecked_time_subtraction` lint listing**
+  from both `Cargo.toml` and `fuzz/Cargo.toml`. The pinned toolchain's clippy
+  does not know the name (renamed after 1.86), so cargo emitted E0602
+  manifest warnings on every pinned-toolchain build while silently enforcing
+  nothing; the `nursery` group deny covers the lint under whichever name the
+  active toolchain knows. The listing had silently returned after the
+  2026-08-04 removal (auto-commit daemon revert).
 - **MSRV bumped from 1.86 to 1.87.** RUSTSEC-2026-0385 (non-constant-time
   mask generation and `u128` comparisons in `ctutils`, reached through the
   `encryption` feature's `aes-gcm` dependency) is only fixed in `ctutils`
