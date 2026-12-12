@@ -257,6 +257,15 @@
                 type = "app";
                 meta = {
                   inherit description;
+                  homepage = "https://github.com/LarsArtmann/segment-buffer";
+                  license = lib.licenses.asl20;
+                  mainProgram = "fuzz-${target}";
+                  maintainers = [
+                    {
+                      name = "Lars Artmann";
+                      github = "LarsArtmann";
+                    }
+                  ];
                 };
                 program = "${pkgs.writeShellScriptBin "fuzz-${target}" ''
                   set -euo pipefail
