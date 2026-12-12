@@ -78,7 +78,7 @@
 13. Oldest-first audit-all drain batches (row above); run `docs-gates freshness . --margins` after living-doc edits; keep the AGENTS.md budget; fold the MSRV-lint lesson into CONTRIBUTING — done today (the fragile-name rule now lives there).
 
 **P3 — release**
-14. v0.6.1 via docs/RELEASE.md once the soak rule is respected (CI + verify-gate green; crates.io/docs.rs render check after). **→ routed to TODO_LIST.md** ("Prepare the next release (v0.6.1)")
+14. v0.6.1 via docs/RELEASE.md once the soak rule is respected (CI + verify-gate green; crates.io/docs.rs render check after). **→ routed to TODO_LIST.md** ("Prepare the next release (v0.7.0 — minor, not v0.6.1)") — arrow re-pointed 2026-12-12 evening: the release review ruled the unreleased MSRV bump (1.86 → 1.87) a minor per the runbook semver table, so the row now names v0.7.0.
 
 **P4 — parked**
 15. The parked ideas (envelope v2, streaming AEAD, async I/O non-goal, blake3, bench history, public-api gate, BuildFlow-side items) live in ROADMAP and the 18-48 report's P4 list — done moving them there on 2026-12-11; nothing new parked tonight except the two new rows above.
@@ -86,5 +86,6 @@
 ## g) Questions I CANNOT figure out myself
 
 1. **The audit-all pin vs the DF-threshold shift:** the pool moved 631 → 681 purely because tonight's TODO_LIST/CHANGELOG additions pushed shared tokens over the matcher's genericity threshold, de-harvesting ~50 historical items (§a7 — same debt, no new items). Options as I see them: (a) I drain ~50 items oldest-first until the pool is back under 631, (b) you approve a one-time pin adjustment to 681 with the shift documented as matcher-sensitivity, not debt, or (c) you rule the DF-threshold behavior a docs-gates bug and I file it upstream (verify-before-filing first). Which?
+   > **Answered 2026-12-12 late evening (option a, plus a correction):** the 681 figure came from the stale deployed docs-gates 36c8a7c — the current matcher (GitHub main 8357a8f, exact-route fix) measures 656, and a scratch-test reproduction proved the exact-route judging resolves the freshness reds outright. A drain batch annotated all 40 open items in the five 2026-07-19 archived reports with inline verified verdicts → pool 614, under the 631 pin, all ten gates green. No pin was raised; remaining drain continues oldest-first (TODO_LIST row). The stale-binary deployment gap is rowed, not pinned around.
 2. **`resolver = "3"`:** tonight's live evidence (cargo-update re-broke the pins, nix printed the exact `--precise` remediation, manual restore required) makes the case stronger than yesterday. Add `[workspace] resolver = "3"` to Cargo.toml now, or keep resolver 2 and manual re-pinning?
 3. **The major-bump PRs:** PR-32 (zstd 0.14, compiles + full CI green on the branch, missing only the root lock refresh) and PR-30 (parking_lot 0.13, same shape) — shall I prepare them for merge (refresh the lock, push), or close them in favor of a controlled manual bump you review? Dependency majors are your call. (The macOS-coverage question stays carried in ROADMAP "Open questions".)
