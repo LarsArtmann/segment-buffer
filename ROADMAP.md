@@ -96,6 +96,9 @@ for the full layout, migration path, and trigger conditions.
 
 ### API surface ideas (raw)
 
+- **`SegmentBuffer::config()` accessor** returning `&SegmentConfig`, so
+  callers can log or echo the effective config without keeping their own
+  copy; a semver surface decision, so it waits for a concrete consumer.
 - **`PartialOrd`/`Ord` on `DurabilityPolicy`.** Would let callers rank
   policies (Maximal > Segment > Throughput) for config merging and tests.
 - **`serde` derive on `FlushPolicy` + `DurabilityPolicy`.** Config-file
