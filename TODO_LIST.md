@@ -77,11 +77,18 @@ Status legend: `[ ]` pending · `[~]` in progress.
   `.jscpd.json`, wired into both `ci.yml` and `scripts/verify-gate.sh`.
   Source: Pareto plan D6.
 
-- `[ ]` **Prepare the next release (v0.6.1).** Run the AGENTS.md release
-  runbook: CI green on the target branch, verify-gate 19/19, version bump
-  (`Cargo.toml` + `html_root_url`), CHANGELOG section, tag, crates.io
-  publish, GitHub release.
-  Source: debt-closeout report §f item 36.
+- `[ ]` **Prepare the next release (v0.7.0 — minor, not v0.6.1).** The
+  `[Unreleased]` set carries an MSRV bump (1.86 → 1.87, RUSTSEC-2026-0385)
+  plus additive public API (`Hash` derives); the runbook semver table rules
+  an MSRV bump a minor (precedent: 1.85 → 1.86 shipped in v0.5.0). State
+  2026-12-12: verify-gate 19/19 and the docs-gates battery all green, CI +
+  Nix + Fuzz + nightly bench green on origin/master, `cargo publish
+  --dry-run` passes. Remaining: push the unpushed local commits, CI green
+  on the tip, version bump (`Cargo.toml` + `Cargo.lock` + `html_root_url`
+  + README Status), CHANGELOG section date, release notes drafted BEFORE
+  the tag, tag, crates.io publish, GitHub release (gh api form per
+  AGENTS.md).
+  Source: debt-closeout report §f item 36; release review 2026-12-12.
 
 - `[ ]` **Slim AGENTS.md to the 220-line budget.** Move the release runbook
   and verification-discipline detail into `docs/RELEASE.md` /
