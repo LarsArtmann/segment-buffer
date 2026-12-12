@@ -122,6 +122,19 @@ Status legend: `[ ]` pending · `[~]` in progress.
   AGENTS.md-mandated sweep after lockfile changes is due once unblocked.
   Source: 2026-12-11/12 verification sessions.
 
+- `[ ]` **Drain the audit-all backlog oldest-first in bounded batches.**
+  631 unharvested open items remain across the July–August archived reports
+  (ratchet-pinned at 631, never raise). Each batch lands inline verdicts or
+  TODO_LIST/ROADMAP rows and ratchets the pin down.
+  Source: docs-gates audit-all, 2026-12-12.
+
+- `[ ]` **Re-lock flake inputs deliberately.** `flake.lock` re-locked itself
+  (nixpkgs + rust-overlay input bumps landed as an unpushed daemon commit on
+  2026-12-12, author unknown). Floating branch inputs re-lock silently on any
+  nix invocation; pin them to stable refs or make re-locks deliberate,
+  reviewed events.
+  Source: the 2026-12-12 foreign flake.lock commit observation.
+
 ---
 
 ## See also
