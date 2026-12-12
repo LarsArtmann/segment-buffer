@@ -36,6 +36,18 @@ jobs:
         with:
           toolchain: stable
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Verify root Cargo.lock is in sync with Cargo.toml
+        # Dependabot PRs that bump a root-manifest dependency "in /fuzz" update
+        # fuzz/Cargo.lock but not the root Cargo.lock, leaving the workspace
+        # lock stale on the merge tree. Fail fast here with the fix, instead of
+        # cargo's cryptic "files in the working directory contain changes"
+        # dirty-tree error after it has already rewritten the lock itself.
+        run: |
+          if ! cargo metadata --locked --format-version 1 > /dev/null; then
+            echo "::error::root Cargo.lock is out of sync with Cargo.toml on this branch."
+            echo "::error::A dependency was bumped in the manifest without refreshing the workspace lock. Fix: run 'cargo update -p <crate>' locally, commit the refreshed Cargo.lock to this branch (or do the bump manually in a branch of your own; '@dependabot rebase' reproduces the stale lock)."
+            exit 1
+          fi
       - name: cargo publish --dry-run --features encryption
         # No token needed for --dry-run. Catches missing files in the tarball,
         # manifest errors, and dependency resolution issues before a real tag.
