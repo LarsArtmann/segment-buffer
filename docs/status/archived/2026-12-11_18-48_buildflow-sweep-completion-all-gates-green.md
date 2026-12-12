@@ -5,6 +5,8 @@
 **Supersedes:** `docs/status/archived/2026-12-11_07-54_buildflow-sweep-docs-health-closure.md` (the mid-session snapshot; its claims were true at write time — this report carries the same work to completion).
 **Verification basis:** every green claim below cites a literal tool run in this session. Final state: a complete `scripts/verify-gate.sh` run executed AFTER the last code change (the lint-table removal) — 19 passed, 0 failed, ALL GATES GREEN (6m42s) — plus the docs-gates battery all-PASS at `audit_max` 631, CI + Nix success on master HEAD `314f113` (runs 48890955759 / 48890955765). Working tree at final update: six modified files awaiting the auto-commit daemon's sweep (`.docs-gates.json`, `CONTRIBUTING.md`, `Cargo.toml`, `fuzz/Cargo.toml`, this report, the 08-04 archived report's §f closures), all authored in this session.
 
+> **Live remainder:** superseded by [2026-12-12_14-00_wrapper-gates-green-clippy-landmine-removed.md](../2026-12-12_14-00_wrapper-gates-green-clippy-landmine-removed.md) — this report's open §f items 4–19 and the P4 list remain the live pool; the continuation's closure (lint-landmine removal, wrapper-gate executions, the audit forensics) lives there.
+
 ---
 
 ## a) FULLY DONE

@@ -115,16 +115,18 @@ Status legend: `[ ]` pending · `[~]` in progress.
   `cargo update -p <crate>` on the branch.
   Source: the 2026-12-12 publish-dry-run investigation (status report §a).
 
-- `[ ]` **Run `cargo supply-chain publishers` once the install is
-  approved.** Blocked on yolo-mode approval of
+- `[ ]` **Run the publisher-ownership sweep once approved.** Blocked on
+  yolo-mode approval of
   `cargo install cargo-supply-chain --locked`; the lockfile changed again
   on 2026-12-12 (lint-table removal re-validated it), so the
   AGENTS.md-mandated sweep after lockfile changes is due once unblocked.
   Source: 2026-12-11/12 verification sessions.
 
 - `[ ]` **Drain the audit-all backlog oldest-first in bounded batches.**
-  631 unharvested open items remain across the July–August archived reports
-  (ratchet-pinned at 631, never raise). Each batch lands inline verdicts or
+  681 unharvested open items as of 2026-12-12 evening (was 631; the evening
+  TODO_LIST/CHANGELOG additions pushed shared tokens' document frequency over
+  the matcher's genericity threshold, de-harvesting ~50 historical items —
+  a matcher sensitivity, not new debt). Each batch lands inline verdicts or
   TODO_LIST/ROADMAP rows and ratchets the pin down.
   Source: docs-gates audit-all, 2026-12-12.
 
