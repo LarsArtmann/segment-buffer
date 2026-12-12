@@ -123,12 +123,23 @@ Status legend: `[ ]` pending · `[~]` in progress.
   Source: 2026-12-11/12 verification sessions.
 
 - `[ ]` **Drain the audit-all backlog oldest-first in bounded batches.**
-  681 unharvested open items as of 2026-12-12 evening (was 631; the evening
-  TODO_LIST/CHANGELOG additions pushed shared tokens' document frequency over
-  the matcher's genericity threshold, de-harvesting ~50 historical items —
-  a matcher sensitivity, not new debt). Each batch lands inline verdicts or
-  TODO_LIST/ROADMAP rows and ratchets the pin down.
+  Pool 614 after the 2026-12-12 late-evening batch (was 656 under the current
+  matcher; the 681 figure came from the stale deployed docs-gates 36c8a7c).
+  The batch annotated all 40 open items in the five 2026-07-19 reports with
+  inline verified verdicts, putting the pool back under the 631 pin and the
+  whole battery green. Keep draining oldest-first until the pool sits at the
+  honest baseline; never raise the pin.
   Source: docs-gates audit-all, 2026-12-12.
+
+- `[ ]` **Refresh the deployed docs-gates binary (flake update + rebuild).**
+  The system PATH docs-gates is 36c8a7c; GitHub main is 8357a8f, which
+  carries the exact-route matcher fix (route_resolve.go). The stale binary
+  reports freshness/audit-all reds on segment-buffer that the current
+  matcher resolves — all ten gates green with a HEAD build on 2026-12-12.
+  SystemNix's flake.lock pins docs-gates nodes at older revs, so this needs
+  `nix flake update docs-gates` in SystemNix plus a system rebuild.
+  Source: the 2026-12-12 audit-all drain session (scratch-test reproduction
+  proved the stale binary is the only red source).
 
 - `[ ]` **Re-lock flake inputs deliberately.** `flake.lock` re-locked itself
   (nixpkgs + rust-overlay input bumps landed as an unpushed daemon commit on
