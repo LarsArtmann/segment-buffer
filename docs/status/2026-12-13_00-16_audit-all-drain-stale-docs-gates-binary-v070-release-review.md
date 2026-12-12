@@ -65,25 +65,25 @@
 7. Run the publisher-ownership sweep once the install is approved. **→ routed to TODO_LIST.md** ("Run the publisher-ownership sweep once approved")
 8. Build the clippy-on-pinned-MSRV-toolchain gate (verify-gate + CI). **→ routed to TODO_LIST.md** ("Gate clippy on the pinned MSRV toolchain")
 9. Write the two HashMap-key unit tests for `FlushPolicy`/`DurabilityPolicy`. **→ routed to TODO_LIST.md** ("HashMap-key tests for `FlushPolicy` + `DurabilityPolicy`")
-10. Pin the exact jscpd version in CI. **→ routed to TODO_LIST.md** ("Pin the exact jscpd version in CI")
+10. Pin the exact jscpd version in CI. **→ routed to TODO_LIST.md** ("Pin the jscpd version in CI")
 11. Tighten the jscpd threshold to 1.5%. **→ routed to TODO_LIST.md** ("Tighten the jscpd threshold to 1.5%")
 12. Add the `cargo bench --no-run` compile gate to CI. **→ routed to TODO_LIST.md** ("`cargo bench --no-run` compile gate in CI")
 13. Make flake re-locks deliberate (pin inputs or reviewed events). **→ routed to TODO_LIST.md** ("Re-lock flake inputs deliberately")
 14. Slim AGENTS.md to the 220-line budget. **→ routed to TODO_LIST.md** ("Slim AGENTS.md to the 220-line budget")
-15. Document `BUILDFLOW_NO_RESULT_CACHE=1` in the BuildFlow repo (sibling-scoped). **→ routed to TODO_LIST.md** ("(repo: BuildFlow) Document the `BUILDFLOW_NO_RESULT_CACHE=1` stale-result bypass.")
+15. Document `BUILDFLOW_NO_RESULT_CACHE=1` in the BuildFlow repo (sibling-scoped). **→ routed to TODO_LIST.md** ("(repo: BuildFlow) Document the `BUILDFLOW_NO_RESULT_CACHE=1`")
 
 **P2 — release follow-through (after v0.7.0 ships)**
-16. Post-release docs-health pass (README Status, FEATURES, version-referencing docs) — part of the runbook, fires with item 1.
-17. Watch the first post-release CI/docs.rs/crates.io renders; verify the tag-push publish job's idempotency guard.
-18. macOS coverage stand-in decision (carried owner question in ROADMAP "Open questions").
+16. Post-release docs-health pass (README Status, FEATURES, version-referencing docs) — part of the runbook, fires with item 1. **→ routed to TODO_LIST.md** ("Prepare the next release (v0.7.0 — minor, not v0.6.1)")
+17. Watch the first post-release CI/docs.rs/crates.io renders; verify the tag-push publish job's idempotency guard. **→ routed to TODO_LIST.md** ("Prepare the next release (v0.7.0 — minor, not v0.6.1)")
+18. macOS coverage stand-in decision (carried owner question in ROADMAP "Open questions"). **→ routed to ROADMAP.md** ("macOS CI coverage after the fleet runner policy")
 
 **P3 — parked (no action without a concrete consumer; recorded in ROADMAP)**
 19. `SegmentBuffer::config()` accessor — **new this session; routed to ROADMAP.md** ("`SegmentBuffer::config()` accessor")
-20. Envelope v2, streaming AEAD, async I/O non-goal, Blake3, bench history — unchanged in ROADMAP; nothing new parked this session.
+20. Envelope v2, streaming AEAD, async I/O non-goal, Blake3, bench history — unchanged in ROADMAP; nothing new parked this session. **→ routed to ROADMAP.md** ("Envelope v2 / format change")
 
 **P4 — host/infra (not this repo)**
-21. BuildFlow state-DB vacuum + binary rebuild (carried from the user-invoked buildflow run's preflight warnings).
-22. Investigate the buildflow timing regressions it printed (github-actions-pinning +1168%, nix-hash-fix +200%) — likely first-run-vs-baseline noise; confirm or row in BuildFlow.
+21. BuildFlow state-DB vacuum + binary rebuild (carried from the user-invoked buildflow run's preflight warnings). <!-- fresh:skip: foreign-repo host infra, not segment-buffer scope -->
+22. Investigate the buildflow timing regressions it printed (github-actions-pinning +1168%, nix-hash-fix +200%) — likely first-run-vs-baseline noise; confirm or row in BuildFlow. <!-- fresh:skip: foreign-repo tool diagnostics, not segment-buffer scope -->
 
 ## g) Questions I CANNOT figure out myself
 
